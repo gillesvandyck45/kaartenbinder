@@ -30,6 +30,7 @@ button{cursor:pointer}
 .chip .ok,#pinfo .ok,.ok{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#1d9bf0;color:#fff;font:700 10px/1 system-ui;font-style:normal;margin-right:4px;vertical-align:-2px}.est{opacity:.75}
 #checkBtn{background:#1d9bf0;color:#fff;font-weight:800}#checkBtn.busy{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.45}}.cnote{display:inline-block;margin-bottom:4px}
 @media(max-width:480px){.seg button{padding:0 6px;font-size:14px}}
+.needback{position:absolute;top:6px;left:6px;right:6px;z-index:2;background:#f59e0b;color:#111;font-size:11px;font-weight:700;border-radius:7px;padding:3px 6px;text-align:center;line-height:1.2}.needb{color:#b45309;font-weight:600}#backBtn.main{background:#f59e0b;color:#111}
 </style>
 </head>
 <body>
@@ -306,6 +307,8 @@ label textarea{height:70px;padding:8px 10px;resize:vertical}
         <input type="file" id="file" accept="image/*" hidden>
         <button type="button" class="btn main photoBtn" id="photoBtn">📷 Kaart scannen</button>
         <button type="button" class="btn photoBtn" id="fixBtn" hidden>Foto opnieuw rechtzetten</button>
+        <input type="file" id="backFile" accept="image/*" capture="environment" hidden>
+        <button type="button" class="btn photoBtn" id="backBtn">📷 Achterkant scannen</button>
         <div class="links" id="links"></div>
       </div>
       <div class="fields">
@@ -475,7 +478,7 @@ const themeOpts=sel=>Object.entries(THEMES).map(([k,v])=>`<option value="${k}" $
 function applyTheme(){const t=themeOf(S.binder);if(document.documentElement.dataset.bt!==t)document.documentElement.dataset.bt=t;$('#sub').textContent=THEMES[t].sub;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEMES[t].color}
 function fillLists(t){const T=THEMES[t];$('#setList').innerHTML=T.sets.map(s=>`<option>${esc(s)}</option>`).join('');$('#rarList').innerHTML=T.rar.map(s=>`<option>${esc(s)}</option>`).join('');$('#fName').placeholder=T.name;$('#fSet').placeholder=T.set}
 
-let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3600)}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,Math.max(3600,t.length*65))}
 function notice(t){const e=$('#notice');e.textContent=t||'';e.classList.toggle('on',!!t)}
 const errMsg=e=>{const m=String(e?.message||e||'');
   if(/Invalid login credentials/i.test(m))return 'E-mailadres of wachtwoord klopt niet.';
@@ -487,8 +490,8 @@ const errMsg=e=>{const m=String(e?.message||e||'');
   return m||'Er ging iets mis.'};
 
 /* --- rijen <-> kaarten --- */
-const fromRow=r=>({id:r.id,binder:r.binder||'main',name:r.name,set:r.set||'',num:r.num||'',rarity:r.rarity||'',cond:r.cond||'Near Mint',value:Number(r.value)||0,note:r.note||'',wish:!!r.wish,photo:r.photo||'',pos:Number(r.pos)||0,added:Number(r.added)||0,priceDate:r.price_date||'',priceSrc:r.price_src||'',priceHistory:Array.isArray(r.price_history)?r.price_history:[],ext:r.ext_id||'',checked:!!r.checked,checkedNote:r.checked_note||''});
-const toRow=c=>({id:c.id,binder:c.binder,name:c.name,set:c.set,num:c.num,rarity:c.rarity,cond:c.cond,value:c.value,note:c.note,wish:c.wish,photo:c.photo,pos:c.pos,added:c.added,price_date:c.priceDate||null,price_src:c.priceSrc||null,price_history:c.priceHistory||[],ext_id:c.ext||null,checked:!!c.checked,checked_note:c.checkedNote||null,updated_at:new Date().toISOString()});
+const fromRow=r=>({id:r.id,binder:r.binder||'main',name:r.name,set:r.set||'',num:r.num||'',rarity:r.rarity||'',cond:r.cond||'Near Mint',value:Number(r.value)||0,note:r.note||'',wish:!!r.wish,photo:r.photo||'',pos:Number(r.pos)||0,added:Number(r.added)||0,priceDate:r.price_date||'',priceSrc:r.price_src||'',priceHistory:Array.isArray(r.price_history)?r.price_history:[],ext:r.ext_id||'',checked:!!r.checked,checkedNote:r.checked_note||'',photoBack:r.photo_back||'',needsBack:!!r.needs_back});
+const toRow=c=>({id:c.id,binder:c.binder,name:c.name,set:c.set,num:c.num,rarity:c.rarity,cond:c.cond,value:c.value,note:c.note,wish:c.wish,photo:c.photo,pos:c.pos,added:c.added,price_date:c.priceDate||null,price_src:c.priceSrc||null,price_history:c.priceHistory||[],ext_id:c.ext||null,checked:!!c.checked,checked_note:c.checkedNote||null,photo_back:c.photoBack||null,needs_back:!!c.needsBack,updated_at:new Date().toISOString()});
 
 /* --- prijzen & weekverschil --- */
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -523,7 +526,7 @@ const verified=c=>!!c.checked||autoPrice(c);
 function pocket(c){
   const u=photoUrl(c);
   const img=u?`<img src="${esc(u)}" alt="${esc(c.name)}" loading="lazy">`:`<span class="ph"><span class="n">${esc(c.name)}</span><span class="s">${esc([c.set,c.num].filter(Boolean).join(' · '))}</span><span class="s">${esc(c.rarity||'')}</span></span>`;
-  return `<button class="pocket" data-id="${esc(c.id)}" title="${esc(c.name)}">${img}${c.value>0?`<span class="chip">${verified(c)?okMark:''}${esc(eur(c.value))}${arrow(delta(c))}</span>`:''}</button>`;
+  return `<button class="pocket" data-id="${esc(c.id)}" title="${esc(c.name)}">${img}${c.needsBack&&!verified(c)?'<span class="needback">📷 Scan achterkant</span>':''}${c.value>0?`<span class="chip">${verified(c)?okMark:''}${esc(eur(c.value))}${arrow(delta(c))}</span>`:''}</button>`;
 }
 const addPocket=(wish)=>`<button class="pocket add" data-add="${wish?1:0}"><b>+</b>${wish?'Wens':'Kaart'}</button>`;
 function filtered(list){const q=S.q.trim().toLowerCase();return list.filter(c=>!q||[c.name,c.set,c.num,c.rarity,c.note].join(' ').toLowerCase().includes(q))}
@@ -602,19 +605,20 @@ function srcState(c){
 function openCard(id,wish){
   if(!S.ready){toast('De binder is nog aan het laden.');return}
   const c=id?S.cards.find(x=>x.id===id):null;
-  S.edit=c?c.id:null;S.blob=null;S.src=null;S.pick=null;S.delArm=false;
+  S.edit=c?c.id:null;S.backBlob=null;S.blob=null;S.src=null;S.pick=null;S.delArm=false;
   $('#cTitle').textContent=c?c.name:(wish?'Wens toevoegen':'Kaart toevoegen');
   $('#fName').value=c?.name||'';$('#fSet').value=c?.set||'';$('#fNum').value=c?.num||'';$('#fRar').value=c?.rarity||'';
   $('#fCond').value=c?.cond||'Near Mint';$('#fVal').value=c?.value?String(c.value).replace('.',','):'';
   $('#fNote').value=c?.note||'';$('#fWish').checked=c?!!c.wish:!!wish;
   fillSelects(c);fillLists(themeOf(c?.binder||S.binder));setPrev(c?photoUrl(c):'');setLinks();srcState(c);
   {const d=c?delta(c):null,pi=$('#pinfo');
-   pi.innerHTML=(c?.checkedNote&&!autoPrice(c)?`<span class="cnote">${c.checked?okMark:'⚠️ '}Claude: ${esc(c.checkedNote)}</span><br>`:'')+(c?.priceDate?`${verified(c)?okMark+' ':'<span class="est">Niet nagekeken · </span>'}Prijs bijgewerkt op ${esc(nlDate(c.priceDate))}${c.priceSrc?' via '+esc(c.priceSrc):''}${d&&Math.abs(d.abs)>=0.005?` · sinds ${esc(nlDate(d.since))}: <span class="${d.abs>0?'up':'dn'}">${d.abs>0?'▲':'▼'} ${esc(eur(Math.abs(d.abs)))} (${esc(pct(d.pct))})</span>`:''}`:'')}
+   pi.innerHTML=(c?.needsBack&&!verified(c)?'<span class="cnote needb">📷 Scan de achterkant van deze kaart: daar staat het nummer dat Claude nodig heeft om de juiste versie en prijs te bepalen.</span><br>':'')+(c?.checkedNote&&!autoPrice(c)?`<span class="cnote">${c.checked?okMark:'⚠️ '}Claude: ${esc(c.checkedNote)}</span><br>`:'')+(c?.priceDate?`${verified(c)?okMark+' ':'<span class="est">Niet nagekeken · </span>'}Prijs bijgewerkt op ${esc(nlDate(c.priceDate))}${c.priceSrc?' via '+esc(c.priceSrc):''}${d&&Math.abs(d.abs)>=0.005?` · sinds ${esc(nlDate(d.since))}: <span class="${d.abs>0?'up':'dn'}">${d.abs>0?'▲':'▼'} ${esc(eur(Math.abs(d.abs)))} (${esc(pct(d.pct))})</span>`:''}`:'')}
   $('#moveBox').style.visibility=c?'visible':'hidden';$('#delBtn').textContent='Verwijderen';
   $('#fixBtn').hidden=!c?.photo;
+  backState(c);
   $('#cardModal').hidden=false;
 }
-function closeCard(){$('#cardModal').hidden=true;S.edit=null;S.blob=null;S.src=null;S.pick=null}
+function closeCard(){$('#cardModal').hidden=true;S.edit=null;S.backBlob=null;S.blob=null;S.src=null;S.pick=null}
 
 async function shrink(file,max=1100){
   const url=URL.createObjectURL(file);
@@ -642,10 +646,19 @@ async function saveCard(e){
       if(photo&&!photo.startsWith('seed:'))sb.storage.from('photos').remove([photo]).catch(()=>{});
       photo=path;
     }
+    let photoBack=old?.photoBack||'',newBack=false;
+    if(S.backBlob){
+      btn.textContent='Achterkant uploaden…';
+      const path=`${id}-back-${Date.now()}.jpg`;
+      const {error}=await sb.storage.from('photos').upload(path,S.backBlob,{contentType:'image/jpeg',upsert:false});
+      if(error)throw error;
+      if(photoBack)sb.storage.from('photos').remove([photoBack]).catch(()=>{});
+      photoBack=path;newBack=true;
+    }
     const val=parseFloat($('#fVal').value.replace(/\s/g,'').replace(',','.'));
     const wish=$('#fWish').checked,binder=$('#fBinder').value;
     const c={...(old||{}),id,name,set:$('#fSet').value.trim(),num:$('#fNum').value.trim(),rarity:$('#fRar').value.trim(),cond:$('#fCond').value,value:isFinite(val)?Math.round(val*100)/100:0,binder,note:$('#fNote').value.trim(),wish,photo,
-      pos:old&&old.wish===wish&&old.binder===binder?old.pos:Date.now(),added:old?.added||Date.now()};
+      photoBack,needsBack:newBack?false:!!old?.needsBack,pos:old&&old.wish===wish&&old.binder===binder?old.pos:Date.now(),added:old?.added||Date.now()};
     if(old&&old.checked&&!autoPrice(old)&&(old.name!==c.name||old.set!==c.set||old.num!==c.num||Math.abs((old.value||0)-c.value)>=0.005)){c.checked=false;c.checkedNote='Zelf aangepast na controle.'}
     const manualVal=isFinite(val)?Math.round(val*100)/100:0;
     if(!S.pick&&manualVal>0&&(!old||Math.abs((old.value||0)-manualVal)>=0.005)){
@@ -665,6 +678,7 @@ async function saveCard(e){
     upsertLocal(c);
     if(photo&&!photo.startsWith('seed:')&&S.blob){S.urls[photo]=URL.createObjectURL(S.blob)}
     closeCard();render();toast(old?'Kaart bijgewerkt.':'Kaart toegevoegd.');
+    if(newBack&&!wish&&!verified(c))recheck(c);
   }catch(err){toast('Opslaan lukte niet: '+errMsg(err))}
   finally{btn.disabled=false;btn.textContent='Opslaan'}
 }
@@ -673,6 +687,7 @@ async function delCard(){
   const c=S.cards.find(x=>x.id===S.edit);if(!c)return;
   try{const {error}=await sb.from('cards').delete().eq('id',c.id);if(error)throw error;
     if(c.photo&&!c.photo.startsWith('seed:'))sb.storage.from('photos').remove([c.photo]).catch(()=>{});
+    if(c.photoBack)sb.storage.from('photos').remove([c.photoBack]).catch(()=>{});
     S.cards=S.cards.filter(x=>x.id!==c.id);closeCard();render();toast('Kaart verwijderd.')}
   catch(err){toast('Verwijderen lukte niet: '+errMsg(err))}
 }
@@ -982,6 +997,19 @@ function hardRefresh(){
   Promise.resolve(navigator.serviceWorker?.getRegistration?.()).then(r=>r?.update?.()).catch(()=>{}).finally(()=>setTimeout(()=>location.reload(),250));
 }
 $('#reloadBtn').addEventListener('click',hardRefresh);
+
+function backState(c){const b=$('#backBtn');const need=!!c?.needsBack&&!verified(c);
+  b.classList.toggle('main',need);b.textContent=S.backBlob?'✓ Achterkant klaar — tik op Opslaan':c?.photoBack?'📷 Achterkant opnieuw scannen':'📷 Achterkant scannen'}
+$('#backBtn').addEventListener('click',()=>$('#backFile').click());
+$('#backFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{S.backBlob=await shrink(f,1400);backState(S.cards.find(x=>x.id===S.edit))}catch(err){toast('Deze foto kan niet gelezen worden.')}});
+async function recheck(c){
+  toast(`Claude controleert ${c.name} opnieuw met de achterkant…`);
+  try{const {data,error}=await sb.functions.invoke('verify',{body:{id:c.id}});if(error)throw error;if(data?.error)throw new Error(data.error);
+    await loadAll().catch(()=>{});
+    toast(data?.sure?`${c.name}: nagekeken ✓`:`${c.name}: nog niet zeker — zie de notitie bij de kaart.`)}
+  catch(err){toast('Controle lukte niet: '+errMsg(err))}
+}
 let checking=false;
 async function runCheck(){
   if(checking){toast('De controle loopt al.');return}
@@ -990,16 +1018,16 @@ async function runCheck(){
   if(!confirm(`Claude controleert ${todo.length} kaart${todo.length>1?'en':''} zonder vinkje: klopt de scan en klopt de prijs? Dit gebruikt je Anthropic-tegoed en duurt ongeveer een halve minuut per kaart.`))return;
   checking=true;const b=$('#checkBtn');b.classList.add('busy');
   const hold=t=>{const e=$('#toast');clearTimeout(tt);e.textContent=t;e.hidden=false};
-  let ok=0,nok=0,fail=0;
+  let ok=0,nok=0,fail=0,back=0;
   for(const [i,c] of todo.entries()){
     hold(`Claude controleert ${i+1}/${todo.length}: ${c.name}…`);
     try{const {data,error}=await sb.functions.invoke('verify',{body:{id:c.id}});if(error)throw error;
-      if(data?.error)throw new Error(data.error);data?.sure?ok++:nok++}
+      if(data?.error)throw new Error(data.error);data?.sure?ok++:nok++;if(data?.needs_back)back++}
     catch(err){fail++;const m=errMsg(err);if(/no_credit|bad_key|no_key/.test(m)){hold('Controle gestopt: '+(/credit/.test(m)?'geen Anthropic-tegoed meer.':'de API-sleutel werkt niet.'));break}}
   }
   await loadAll().catch(()=>{});
   checking=false;b.classList.remove('busy');
-  toast(`Controle klaar: ${ok} goedgekeurd ✓${nok?`, ${nok} niet zeker (zie de notitie bij de kaart)`:''}${fail?`, ${fail} mislukt`:''}.`);
+  toast(`Controle klaar: ${ok} goedgekeurd ✓${nok?`, ${nok} niet zeker (zie de notitie bij de kaart)`:''}${fail?`, ${fail} mislukt`:''}.${back?` 📷 Scan de achterkant van ${back} kaart${back>1?'en':''} (oranje label), dan kan Claude ze opnieuw nakijken.`:''}`);
 }
 $('#checkBtn').addEventListener('click',runCheck);
 
