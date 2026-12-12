@@ -299,7 +299,7 @@ label textarea{height:70px;padding:8px 10px;resize:vertical}
       <div>
         <div class="prev" id="prev">Nog geen foto</div>
         <input type="file" id="file" accept="image/*" hidden>
-        <button type="button" class="btn main photoBtn" id="photoBtn">📷 Foto nemen of kiezen</button>
+        <button type="button" class="btn main photoBtn" id="photoBtn">📷 Kaart scannen</button>
         <button type="button" class="btn photoBtn" id="fixBtn" hidden>Foto opnieuw rechtzetten</button>
         <div class="links" id="links"></div>
       </div>
@@ -753,7 +753,7 @@ $('#photoBtn').addEventListener('click',()=>$('#file').click());
 async function handleFile(e){
   const f=e.target.files[0];e.target.value='';if(!f)return;
   let b;try{b=await shrink(f,1600)}catch(err){toast('Deze foto kan niet gelezen worden. Probeer een JPG of PNG.');return}
-  S.src=b;openCrop(b);
+  S.src=b;openCrop(b);identify(b);
 }
 $('#file').addEventListener('change',handleFile);
 $('#camFile').addEventListener('change',handleFile);
@@ -773,7 +773,7 @@ $('#fixBtn').addEventListener('click',async()=>{
 
 /* --- rechtzetten --- */
 const DEF=[[.12,.08],[.88,.08],[.88,.92],[.12,.92]];
-let Q=DEF.map(p=>[...p]);
+let Q=DEF.map(p=>[...p]),moved=false,scanId=0;
 function drawQuad(){
   $('#poly').setAttribute('points',Q.map(([x,y])=>`${x*100},${y*100}`).join(' '));
   document.querySelectorAll('.hd').forEach((h,i)=>{h.style.left=Q[i][0]*100+'%';h.style.top=Q[i][1]*100+'%'});
@@ -784,10 +784,43 @@ function drawQuad(){
   let drag=-1;
   box.addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;drag=+h.dataset.i;h.setPointerCapture(e.pointerId);e.preventDefault()});
   box.addEventListener('pointermove',e=>{if(drag<0)return;const r=$('#cropImg').getBoundingClientRect();
-    Q[drag]=[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];drawQuad()});
+    Q[drag]=[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];moved=true;drawQuad()});
   const up=()=>{drag=-1};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
 }
-function openCrop(blob){Q=DEF.map(p=>[...p]);$('#cropImg').src=URL.createObjectURL(blob);drawQuad();$('#cropModal').hidden=false;$('#scanMsg').textContent='Tip: leg de kaart op een donkere ondergrond en fotografeer recht van boven.'}
+function scanMsg(t,busy){const m=$('#scanMsg');m.textContent=t||'';m.classList.toggle('busy',!!busy)}
+function openCrop(blob){Q=DEF.map(p=>[...p]);moved=false;scanId++;$('#cropImg').src=URL.createObjectURL(blob);drawQuad();$('#cropModal').hidden=false;scanMsg('Tip: leg de kaart op een donkere ondergrond en fotografeer recht van boven.')}
+const toB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b)});
+function renderCands(list){
+  const el=$('#srcList');el._res=list;
+  el.innerHTML=list.length?'<p class="msg">Kies de juiste versie:</p>'+list.map((r,i)=>`<button type="button" data-i="${i}"><b>${esc(r.name)}</b><span>${esc([r.set,r.num,r.rarity].filter(Boolean).join(' · '))}</span><em>${r.value!=null?esc(eur(r.value)):'geen prijs'}</em></button>`).join(''):'';
+}
+async function identify(blob){
+  const id=scanId,theme=themeOf($('#fBinder').value||S.binder);
+  scanMsg('Kaart herkennen…',true);
+  try{
+    const small=await shrink(blob,1000),image=await toB64(small);
+    const {data,error}=await sb.functions.invoke('identify',{body:{image,theme}});
+    if(id!==scanId)return;
+    if(error){let code='';try{code=(await error.context?.json())?.error||''}catch(e){}
+      throw new Error(code==='no_key'?'De AI-herkenning is nog niet ingesteld (API-sleutel ontbreekt).':code==='bad_key'?'De API-sleutel voor de herkenning klopt niet.':code==='no_credit'?'Het tegoed voor de herkenning is op.':'Herkennen lukte niet.')}
+    const c=data?.card;
+    if(!c){scanMsg('Kaart niet herkend. Zet de hoeken zelf en vul de gegevens in.');return}
+    const ok=Array.isArray(c.corners)&&c.corners.length===4&&c.corners.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>typeof v==='number'&&v>=-.05&&v<=1.05));
+    if(ok&&!moved){Q=c.corners.map(([x,y])=>[Math.min(1,Math.max(0,x)),Math.min(1,Math.max(0,y))]);drawQuad()}
+    const put=(sel,v)=>{if(typeof v==='string'&&v.trim())$(sel).value=v.trim().slice(0,120)};
+    put('#fName',c.name);put('#fSet',c.set);put('#fNum',c.num);put('#fRar',c.rarity);
+    $('#cTitle').textContent=String(c.name).slice(0,120);
+    let extra='';
+    if(data.best){
+      const b=data.best;S.pick=b;
+      $('#fSet').value=b.set||$('#fSet').value;$('#fNum').value=b.num||$('#fNum').value;if(b.rarity)$('#fRar').value=b.rarity;
+      if(b.value!=null){$('#fVal').value=String(b.value).replace('.',',');extra=` Prijs: ${eur(b.value)}.`}
+      $('#srcList').innerHTML='';
+    }else if(data.candidates?.length){renderCands(data.candidates);extra=' Kies hieronder in het formulier de juiste versie voor de prijs.'}
+    setLinks();srcState(S.edit?S.cards.find(x=>x.id===S.edit):null);
+    scanMsg(`Herkend: ${[c.name,(data.best?.set||c.set),(data.best?.num||c.num)].filter(Boolean).join(' · ')}.${extra} Controleer de hoeken en tik op Bijsnijden.`);
+  }catch(err){if(id!==scanId)return;scanMsg((err?.message||'Herkennen lukte niet.')+' Zet de hoeken zelf en vul de gegevens in.')}
+}
 function solveH(src,dst){
   const A=[],b=[];
   for(let i=0;i<4;i++){const [x,y]=dst[i],[u,v]=src[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
@@ -818,8 +851,8 @@ $('#cropOk').addEventListener('click',async()=>{
   try{S.blob=await warp();setPrev(URL.createObjectURL(S.blob));$('#cropModal').hidden=true;$('#fixBtn').hidden=false}
   catch(e){toast('Bijsnijden lukte niet.')}finally{b.disabled=false}
 });
-$('#cropReset').addEventListener('click',()=>{Q=DEF.map(p=>[...p]);drawQuad()});
-$('#cropCancel').addEventListener('click',()=>{$('#cropModal').hidden=true});
+$('#cropReset').addEventListener('click',()=>{Q=DEF.map(p=>[...p]);moved=true;drawQuad()});
+$('#cropCancel').addEventListener('click',()=>{$('#cropModal').hidden=true;scanId++});
 $('#setForm').addEventListener('submit',saveSet);
 $('#setCancel').addEventListener('click',()=>$('#setModal').hidden=true);
 $('#blist').addEventListener('click',async e=>{
