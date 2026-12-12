@@ -575,7 +575,11 @@ function setLinks(){
   $('#links').innerHTML=!q?'':t==='voetbal'
     ?a(`https://www.ebay.com/sch/i.html?_nkw=${e}&LH_Sold=1&LH_Complete=1`,'Verkochte prijzen op eBay')+a(`https://www.130point.com/sales/?search=${e}`,'Prijzen op 130point')
     :t==='disney'
-    ?a(`https://www.cardmarket.com/nl/Lorcana/Products/Search?searchString=${e}`,'Prijs op Cardmarket')+a(`https://www.tcgplayer.com/search/lorcana-tcg/product?q=${e}`,'Prijs op TCGplayer')
+    ?(/weiss|schwarz/i.test($('#fSet').value)
+      ?a(`https://www.cardmarket.com/nl/WeissSchwarz/Products/Search?searchString=${e}`,'Prijs op Cardmarket')+a(`https://www.ebay.com/sch/i.html?_nkw=${e}&LH_Sold=1&LH_Complete=1`,'Verkochte prijzen op eBay')
+      :/topps|chrome|panini|upper deck/i.test($('#fSet').value)
+      ?a(`https://www.ebay.com/sch/i.html?_nkw=${e}&LH_Sold=1&LH_Complete=1`,'Verkochte prijzen op eBay')+a(`https://www.130point.com/sales/?search=${e}`,'Prijzen op 130point')
+      :a(`https://www.cardmarket.com/nl/Lorcana/Products/Search?searchString=${e}`,'Prijs op Cardmarket')+a(`https://www.tcgplayer.com/search/lorcana-tcg/product?q=${e}`,'Prijs op TCGplayer')+a(`https://www.ebay.com/sch/i.html?_nkw=${e}&LH_Sold=1&LH_Complete=1`,'eBay'))
     :a(`https://www.cardmarket.com/nl/Pokemon/Products/Search?searchString=${e}`,'Prijs op Cardmarket')+a(`https://www.tcgplayer.com/search/pokemon/product?q=${e}`,'Prijs op TCGplayer');
 }
 function srcState(c){
@@ -584,6 +588,7 @@ function srcState(c){
   if(t==='voetbal'){box.hidden=false;$('#srcBtn').hidden=true;$('#srcInfo').textContent='Voor voetbalkaarten bestaat geen gratis automatische prijsbron. Vul de waarde zelf in (kijk via de eBay-link naar recente verkopen): elke aanpassing wordt bewaard, zodat je ook hier de stijging of daling per week ziet.';return}
   box.hidden=false;$('#srcBtn').hidden=false;
   const ext=S.pick?.ext||c?.ext;
+  if(t==='disney'&&!ext&&/weiss|schwarz|topps|chrome|panini|upper deck/i.test($('#fSet').value)){$('#srcBtn').hidden=true;$('#srcInfo').textContent='Automatische prijzen werken bij Disney alleen voor Disney Lorcana. Voor deze kaart vul je de waarde zelf in (zie de links hierboven): elke aanpassing wordt bewaard, zodat je ook hier de weekverandering ziet.';return}
   $('#srcInfo').textContent=ext?(S.pick?`Gekoppeld: ${S.pick.set} · ${S.pick.num}. De prijs wordt elke ochtend bijgewerkt.`:'Gekoppeld aan de prijsbron: de prijs wordt elke ochtend bijgewerkt.'):'Nog niet gekoppeld: koppel de kaart om de prijs elke ochtend automatisch bij te werken.';
   $('#srcBtn').textContent=ext?'🔎 Andere versie kiezen':'🔎 Koppel prijsbron';
 }
@@ -755,7 +760,7 @@ $('#delBtn').addEventListener('click',delCard);
 $('#mvUp').addEventListener('click',()=>move(-1));
 $('#mvDn').addEventListener('click',()=>move(1));
 $('#fBinder').addEventListener('change',e=>{fillLists(themeOf(e.target.value));setLinks();S.pick=null;srcState(S.edit?S.cards.find(x=>x.id===S.edit):null)});
-$('#fName').addEventListener('input',setLinks);$('#fNum').addEventListener('input',setLinks);
+$('#fName').addEventListener('input',setLinks);$('#fNum').addEventListener('input',setLinks);$('#fSet').addEventListener('change',()=>{setLinks();srcState(S.edit?S.cards.find(x=>x.id===S.edit):null)});
 $('#photoBtn').addEventListener('click',()=>$('#file').click());
 async function handleFile(e){
   const f=e.target.files[0];e.target.value='';if(!f)return;
