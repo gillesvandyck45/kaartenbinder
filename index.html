@@ -31,6 +31,7 @@ button{cursor:pointer}
 #checkBtn{background:#1d9bf0;color:#fff;font-weight:800}#checkBtn.busy{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.45}}.cnote{display:inline-block;margin-bottom:4px}
 @media(max-width:480px){.seg button{padding:0 6px;font-size:14px}}
 .needback{position:absolute;top:6px;left:6px;right:6px;z-index:2;background:#f59e0b;color:#111;font-size:11px;font-weight:700;border-radius:7px;padding:3px 6px;text-align:center;line-height:1.2}.needb{color:#b45309;font-weight:600}#backBtn.main{background:#f59e0b;color:#111}
+.filters{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none;align-items:center}.filters::-webkit-scrollbar{display:none}.filters button{flex:none;border:1px solid var(--line);background:var(--page);border-radius:99px;padding:6px 11px;font-weight:600;font-size:13px;display:flex;align-items:center;gap:4px;white-space:nowrap}.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.filters small{opacity:.6}.filters select{flex:none;border:1px solid var(--line);background:var(--page);border-radius:99px;padding:6px 10px;font-size:13px;max-width:180px}
 </style>
 </head>
 <body>
@@ -235,6 +236,7 @@ button{cursor:pointer}
     <button class="btn icon chk" id="checkBtn" aria-label="Laat Claude kaarten zonder vinkje controleren" title="Laat Claude kaarten zonder vinkje controleren">✓</button>
     <button class="btn icon" id="reloadBtn" aria-label="Vernieuwen" title="Vernieuwen">↻</button>
     <button class="btn icon" id="setBtn" aria-label="Instellingen" title="Instellingen">⚙</button>
+    <div class="filters" id="filters" role="group" aria-label="Filter"></div>
   </div>
   <div class="notice" id="notice"></div>
 </div>
@@ -459,7 +461,7 @@ const eur=n=>fmt.format(n||0);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-const S={cards:[],binders:[],urls:{},ready:false,binder:store.get('bnd')||'main',page:0,view:'binder',q:'',edit:null,blob:null,src:null,pick:null,delArm:false,user:null,started:false};
+const S={cards:[],binders:[],urls:{},ready:false,binder:store.get('bnd')||'main',page:0,view:'binder',q:'',fs:'all',fset:'',edit:null,blob:null,src:null,pick:null,delArm:false,user:null,started:false};
 
 const THEMES={
   pokemon:{label:'Pokémon',color:'#d62839',sub:'Jullie gedeelde Pokémon-verzameling, altijd up-to-date voor jullie allebei.',name:'bv. Zacian V',set:'bv. Ascended Heroes',
@@ -529,7 +531,18 @@ function pocket(c){
   return `<button class="pocket" data-id="${esc(c.id)}" title="${esc(c.name)}">${img}${c.needsBack&&!verified(c)?'<span class="needback">📷 Scan achterkant</span>':''}${c.value>0?`<span class="chip">${verified(c)?okMark:''}${esc(eur(c.value))}${arrow(delta(c))}</span>`:''}</button>`;
 }
 const addPocket=(wish)=>`<button class="pocket add" data-add="${wish?1:0}"><b>+</b>${wish?'Wens':'Kaart'}</button>`;
-function filtered(list){const q=S.q.trim().toLowerCase();return list.filter(c=>!q||[c.name,c.set,c.num,c.rarity,c.note].join(' ').toLowerCase().includes(q))}
+function filtered(list){const q=S.q.trim().toLowerCase();return list.filter(c=>(!q||[c.name,c.set,c.num,c.rarity,c.note].join(' ').toLowerCase().includes(q))
+  &&(S.fs==='all'||(S.fs==='ok'&&verified(c))||(S.fs==='todo'&&!verified(c))||(S.fs==='back'&&c.needsBack&&!verified(c)))&&(!S.fset||c.set===S.fset))}
+const filtering=()=>!!S.q.trim()||S.fs!=='all'||!!S.fset;
+function renderFilters(){
+  const inB=S.cards.filter(c=>c.binder===S.binder&&(S.view==='wish'?c.wish:!c.wish));
+  const sets=[...new Set(inB.map(c=>c.set).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  if(S.fset&&!sets.includes(S.fset))S.fset='';
+  const n=k=>inB.filter(c=>k==='ok'?verified(c):k==='todo'?!verified(c):k==='back'?c.needsBack&&!verified(c):true).length;
+  const chip=(k,l)=>`<button data-fs="${k}" aria-pressed="${S.fs===k}">${l} <small>${n(k)}</small></button>`;
+  $('#filters').innerHTML=chip('all','Alles')+chip('ok','<i class="ok">✓</i>Nagekeken')+chip('todo','Zonder vinkje')+(n('back')?chip('back','📷 Achterkant nodig'):'')+
+    `<select id="fsetSel" aria-label="Filter op set"><option value="">Alle sets</option>${sets.map(x=>`<option ${x===S.fset?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+}
 
 function renderHead(){
   if(S.ready&&!binders().some(b=>b.id===S.binder))S.binder=binders()[0].id;
@@ -554,11 +567,13 @@ function per(){return innerWidth>=900?2:1}
 function renderMain(){
   const m=$('#main');
   if(!S.ready)return;
-  if(S.view==='wish'||S.q.trim()){
+  renderFilters();
+  if(S.view==='wish'||filtering()){
     const wish=S.view==='wish';
     const list=filtered(S.cards.filter(c=>(wish?c.wish:!c.wish)&&c.binder===S.binder)).sort((a,b)=>a.pos-b.pos);
-    const head=S.q.trim()?`<p class="msg">${list.length} kaart${list.length===1?'':'en'} gevonden voor “${esc(S.q.trim())}”${wish?' op de wensenlijst':' in deze binder'}.</p>`:(list.length?'':`<p class="msg">De wensenlijst is leeg. Voeg kaarten toe die jullie nog zoeken.</p>`);
-    m.innerHTML=`<div class="grid">${head}${list.map(pocket).join('')}${wish&&!S.q.trim()?addPocket(true):''}</div>`;
+    const tot=list.reduce((a,c)=>a+(c.value||0),0);
+    const head=filtering()?`<p class="msg">${list.length} kaart${list.length===1?'':'en'}${S.q.trim()?` gevonden voor “${esc(S.q.trim())}”`:''}${wish?' op de wensenlijst':' in deze binder'} · samen ${esc(eur(tot))}.</p>`:(list.length?'':`<p class="msg">De wensenlijst is leeg. Voeg kaarten toe die jullie nog zoeken.</p>`);
+    m.innerHTML=`<div class="grid">${head}${list.map(pocket).join('')}${wish&&!filtering()?addPocket(true):''}</div>`;
     return;
   }
   const list=S.cards.filter(c=>!c.wish&&c.binder===S.binder).sort((a,b)=>a.pos-b.pos);
@@ -773,6 +788,8 @@ $('#tabs').addEventListener('click',e=>{
 });
 $('#show').addEventListener('click',e=>{const p=e.target.closest('[data-id]');if(p)openCard(p.dataset.id)});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;renderMain()});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;S.fs=b.dataset.fs;renderMain()});
+$('#filters').addEventListener('change',e=>{if(e.target.id==='fsetSel'){S.fset=e.target.value;renderMain()}});
 $('#vBinder').addEventListener('click',()=>{S.view='binder';render()});
 $('#vWish').addEventListener('click',()=>{S.view='wish';render()});
 $('#addBtn').addEventListener('click',()=>openCard(null,S.view==='wish'));
