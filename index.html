@@ -371,14 +371,14 @@ label textarea{height:70px;padding:8px 10px;resize:vertical}
 <div class="auth" id="auth" hidden>
   <form id="authForm" novalidate>
     <h1>Onze kaartenbinder</h1>
-    <p class="lead">Jullie gedeelde verzameling. Log in met je e-mailadres.</p>
+    <p class="lead">Jullie gedeelde verzameling. Log in met je e-mailadres en wachtwoord.</p>
     <h2 id="aTitle">Inloggen</h2>
     <label id="aEmailWrap">E-mailadres<input id="aEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="none"></label>
     <label id="aPassWrap">Wachtwoord<input id="aPass" type="password" autocomplete="current-password"></label>
     <p class="msg" id="authMsg" role="status"></p>
     <button class="btn main" id="aGo" type="submit">Inloggen</button>
     <button class="linkBtn" id="aForgot" type="button">Wachtwoord vergeten?</button>
-    <button class="linkBtn" id="aSwitch" type="button">Nog geen account? Maak er een aan</button>
+    <button class="linkBtn" id="aSwitch" type="button" hidden>Terug naar inloggen</button>
   </form>
 </div>
 <button class="fab" id="fab" aria-label="Kaart scannen" title="Kaart scannen">📷</button>
@@ -822,7 +822,8 @@ async function start(session){
   notice('');
   try{
     const m=await sb.from('members').select('email').limit(1);
-    if(m.error||!m.data?.length){S.started=false;showAuth('Dit account heeft geen toegang tot de binder.');await sb.auth.signOut();return}
+    if(m.error){S.started=false;notice('De binder kon niet laden: '+errMsg(m.error)+' Probeer het straks opnieuw.');return}
+    if(!m.data?.length){S.started=false;showAuth('Dit account heeft geen toegang tot de binder.');await sb.auth.signOut();return}
     await loadAll();subscribe();
   }catch(err){S.started=false;notice('De binder kon niet laden: '+errMsg(err))}
 }
@@ -837,11 +838,11 @@ function setMode(m,msg){
   $('#aTitle').textContent={login:'Inloggen',signup:'Account aanmaken',forgot:'Wachtwoord vergeten',newpass:'Nieuw wachtwoord'}[m];
   $('#aGo').textContent={login:'Inloggen',signup:'Account aanmaken',forgot:'Stuur herstelmail',newpass:'Wachtwoord opslaan'}[m];
   $('#aPass').autocomplete=m==='login'?'current-password':'new-password';
-  $('#aSwitch').textContent=m==='login'?'Nog geen account? Maak er een aan':'Terug naar inloggen';
+  $('#aSwitch').textContent='Terug naar inloggen';$('#aSwitch').hidden=m==='login';
   $('#aForgot').hidden=m!=='login';
 }
 function showAuth(msg){S.started=false;S.ready=false;$('#auth').hidden=false;setMode('login',msg)}
-$('#aSwitch').addEventListener('click',()=>setMode(mode==='login'?'signup':'login'));
+$('#aSwitch').addEventListener('click',()=>setMode('login'));
 $('#aForgot').addEventListener('click',()=>setMode('forgot'));
 $('#authForm').addEventListener('submit',async e=>{
   e.preventDefault();
