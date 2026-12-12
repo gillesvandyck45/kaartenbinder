@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="nl" data-bt="pokemon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d62839">
+<meta name="apple-mobile-web-app-title" content="Kaartenbinder">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<title>Onze kaartenbinder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&family=Oswald:wght@500;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--band:#d62839;--bandBg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='240'%3E%3Cpolygon points='300,10 230,120 275,120 245,230 360,90 310,90 350,10' fill='%23ffcb05'/%3E%3Cpolygon points='450,40 410,105 437,105 420,170 485,88 456,88 478,40' fill='%23ffcb05' opacity='.55'/%3E%3Cpolygon points='120,150 100,185 114,185 105,220 140,175 125,175 136,150' fill='%23ffffff' opacity='.35'/%3E%3C/svg%3E") right 4% center/auto 100% no-repeat,radial-gradient(rgb(0 0 0/.16) 1.6px,transparent 1.8px) 0 0/14px 14px,linear-gradient(160deg,#e8323f,#b51a2b);--acc:#ffcb05;--accInk:#16161a;--red:light-dark(#d62839,#e2434f);--bg:light-dark(#f2efe8,#121214);--ink:light-dark(#16161a,#f1efe9);--mut:light-dark(#5f5b54,#a9a59c);--page:light-dark(#ffffff,#1d1d22);--pocket:light-dark(#ebe8e0,#2a2a31);--line:light-dark(#d8d3c8,#3a3a42);--hf:Rubik,Inter,sans-serif;--hw:800}
+:root[data-bt=voetbal]{--band:#1d6b35;--bandBg:repeating-linear-gradient(90deg,rgb(255 255 255/.07) 0 90px,transparent 90px 180px);--acc:#f2c230;--accInk:#10301a;--red:light-dark(#1d6b35,#4cc274);--bg:light-dark(#ecf1e9,#0c130e);--mut:light-dark(#56604f,#a3ad9e);--page:light-dark(#ffffff,#16201a);--pocket:light-dark(#e1e9dd,#223027);--line:light-dark(#cbd7c6,#30423a);--hf:Oswald,Inter,sans-serif;--hw:700}
+:root[data-bt=disney]{--band:#0d1d55;--bandBg:radial-gradient(1.4px 1.4px at 5% 15%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 9% 55%,#fff 50%,transparent 60%),radial-gradient(1.6px 1.6px at 14% 30%,#dff3ff 50%,transparent 60%),radial-gradient(1.1px 1.1px at 19% 75%,#fff 50%,transparent 60%),radial-gradient(1.2px 1.2px at 24% 12%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 29% 48%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 34% 22%,#dff3ff 50%,transparent 60%),radial-gradient(1.3px 1.3px at 38% 66%,#fff 50%,transparent 60%),radial-gradient(1.1px 1.1px at 43% 35%,#fff 50%,transparent 60%),radial-gradient(1.6px 1.6px at 47% 8%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 52% 52%,#dff3ff 50%,transparent 60%),radial-gradient(1.4px 1.4px at 57% 26%,#fff 50%,transparent 60%),radial-gradient(1.1px 1.1px at 61% 70%,#fff 50%,transparent 60%),radial-gradient(1.8px 1.8px at 66% 14%,#fff 50%,transparent 60%),radial-gradient(1.2px 1.2px at 71% 42%,#dff3ff 50%,transparent 60%),radial-gradient(1px 1px at 75% 62%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 80% 20%,#fff 50%,transparent 60%),radial-gradient(1.1px 1.1px at 84% 48%,#fff 50%,transparent 60%),radial-gradient(1.3px 1.3px at 88% 10%,#dff3ff 50%,transparent 60%),radial-gradient(1.6px 1.6px at 92% 36%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 96% 64%,#fff 50%,transparent 60%),radial-gradient(ellipse 22% 120% at 66% 100%,rgb(150 220 255/.45),transparent 70%),radial-gradient(ellipse 60% 80% at 70% 0%,rgb(90 170 255/.25),transparent 70%),linear-gradient(180deg,#081440,#12307a 55%,#1b4f9e);--acc:#f0c75e;--accInk:#1c1f5c;--red:light-dark(#3a3fb0,#a5a9ff);--bg:light-dark(#f0eef8,#0d0e2a);--mut:light-dark(#5d5a72,#a8a6c4);--page:light-dark(#ffffff,#181a40);--pocket:light-dark(#e5e2f4,#252860);--line:light-dark(#d2cde8,#353874);--hf:Cinzel,Georgia,serif;--hw:700}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;transition:background-color .5s}
+h1,h2,h3{font-family:var(--hf);line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{position:relative;overflow:hidden;background:var(--bandBg),var(--band);color:#fff;padding:calc(26px + env(safe-area-inset-top)) 0 0;transition:background-color .5s}
+.band .wrap{position:relative;z-index:1}
+.band::after{content:"";position:absolute;pointer-events:none}
+:root[data-bt=voetbal] .band::after{right:-70px;top:50%;width:260px;height:260px;margin-top:-130px;border:3px solid rgb(255 255 255/.28);border-radius:50%}
+:root[data-bt=voetbal] .band::before{content:"";position:absolute;right:58px;top:0;bottom:0;width:3px;background:rgb(255 255 255/.28)}
+:root[data-bt=disney] .band::after{inset:0;background:radial-gradient(2px 2px at 33% 40%,#fff 50%,transparent 60%),radial-gradient(1.6px 1.6px at 73% 55%,#f0c75e 50%,transparent 60%),radial-gradient(1.4px 1.4px at 18% 12%,#fff 50%,transparent 60%),radial-gradient(1.8px 1.8px at 95% 60%,#fff 50%,transparent 60%);animation:tw 3.2s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+:root[data-bt=pokemon] .band::after{left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#ffcb05 0 40px,#16161a 40px 52px)}
+.show{display:flex;align-items:center;padding:0 8px 0 0;min-height:0}
+.show:empty{display:none}
+.show button{position:relative;width:96px;aspect-ratio:63/88;border:0;padding:0;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgb(0 0 0/.4);transition:transform .25s;margin-left:-26px}
+.show button:first-child{margin-left:0;transform:rotate(-9deg) translateY(8px)}
+.show button:nth-child(2){transform:translateY(-6px);z-index:1}
+.show button:nth-child(3){transform:rotate(9deg) translateY(8px)}
+.show button:hover{transform:translateY(-14px) scale(1.06);z-index:2}
+.show img{width:100%;height:100%;object-fit:cover;display:block}
+.show button::after,.pocket::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(115deg,transparent 30%,rgb(255 60 170/.28) 42%,rgb(60 230 255/.28) 50%,rgb(255 240 60/.28) 58%,transparent 70%) 100% 0/260% 100%;mix-blend-mode:screen;opacity:0;transition:opacity .3s,background-position .8s}
+.show button::after{opacity:.9;animation:sheen 4s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+:root[data-bt=pokemon] button.pocket:hover::after,:root[data-bt=disney] button.pocket:hover::after{opacity:1;background-position:0 0}
+:root[data-bt=disney] .show button::after,:root[data-bt=disney] .pocket::after{background:linear-gradient(115deg,transparent 30%,rgb(255 225 140/.45) 50%,transparent 70%) 100% 0/260% 100%}
+@media(max-width:700px){.show button{width:72px;margin-left:-20px}}
+.scene{display:none;margin:14px -18px -6px;height:130px}
+:root[data-bt=disney] .scene{display:block}
+.scene svg{display:block;width:100%;height:100%}
+.ff{animation:tw 2.6s ease-in-out infinite alternate}.ff2{animation-delay:-1.3s}
+.tw{animation:tw 1.8s ease-in-out infinite alternate}.tw2{animation-delay:-.9s}
+.lumi{animation:float 3.6s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media(max-width:600px){.scene{height:64px;margin-top:8px}}
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between}
+.band h1{font-size:clamp(32px,5vw,50px);font-weight:var(--hw)}
+.band p{margin:6px 0 0;opacity:.9}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px}
+.stat b{display:block;font:var(--hw) 30px/1 var(--hf)}
+.stat span{font-size:13px;opacity:.9}
+.stat.val b{color:var(--acc)}
+.owners{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;font-size:14px}
+.owners span{background:rgb(0 0 0/.18);padding:3px 10px;border-radius:99px}
+.tabs{display:flex;gap:6px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:10px 10px 0 0;padding:11px 16px;background:rgb(0 0 0/.2);color:#fff;font-weight:600;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.tabs .ghost{background:transparent;border:1px dashed rgb(255 255 255/.6)}
+</style>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Onze kaartenbinder</h1>
+        <p id="sub">Jullie gedeelde verzameling, altijd up-to-date voor jullie allebei.</p>
+      </div>
+      <div class="show" id="show" aria-label="Uitgelichte kaarten"></div>
+      <div class="stats">
+        <div class="stat"><b id="sCount">–</b><span>kaarten</span></div>
+        <div class="stat val"><b id="sValue">–</b><span>totale waarde</span></div>
+        <div class="stat"><b id="sWeek">–</b><span id="sWeekL">deze week</span></div>
+        <div class="stat"><b id="sWish">–</b><span>op de wensenlijst</span></div>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a6" stop-opacity="0"/></radialGradient>
+          <radialGradient id="beam" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#bfeaff" stop-opacity=".55"/><stop offset=".25" stop-color="#7cc4ff" stop-opacity=".2"/><stop offset=".5" stop-color="#7cc4ff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fc0"/><stop offset="1" stop-color="#0d235e"/></linearGradient>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf7a"/><stop offset="1" stop-color="#c9773a"/></linearGradient>
+          <linearGradient id="streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient>
+          <path id="pine" d="M0-34 L6-23 3-23 9-12 5-12 12 0 2 0 2 5 -2 5 -2 0 -12 0 -5-12 -9-12 -3-23 -6-23Z"/>
+          <path id="spark" d="M0-6 1.5-1.5 6 0 1.5 1.5 0 6-1.5 1.5-6 0-1.5-1.5Z"/>
+          <g id="castle">
+            <linearGradient id="roof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f7f8c"/><stop offset=".55" stop-color="#2fb3b8"/><stop offset="1" stop-color="#176470"/></linearGradient>
+            <path d="M-70 0 Q-60-8-40-6 L40-6 Q62-8 72 0Z" fill="#3b4f8f"/>
+            <rect x="-60" y="-58" width="14" height="52" fill="url(#wall)"/>
+            <path d="M-63-58 L-43-58 -53-88Z" fill="url(#roof)"/>
+            <rect x="-42" y="-44" width="62" height="38" fill="url(#wall)"/>
+            <path d="M-46-44 L24-44 -11-66Z" fill="url(#roof)"/>
+            <rect x="-17" y="-70" width="12" height="20" fill="url(#wall)"/>
+            <path d="M-20-70 L-2-70 -11-92Z" fill="url(#roof)"/>
+            <rect x="22" y="-80" width="22" height="74" fill="url(#wall)"/>
+            <path d="M19-80 H47 V-84 H19Z" fill="#c9773a"/>
+            <path d="M17-84 L49-84 33-122Z" fill="url(#roof)"/>
+            <rect x="46" y="-46" width="11" height="40" fill="url(#wall)"/>
+            <path d="M43-46 L60-46 51.5-66Z" fill="url(#roof)"/>
+            <g fill="#f0c75e"><circle cx="-53" cy="-89" r="1.8"/><circle cx="-11" cy="-93" r="1.8"/><circle cx="51.5" cy="-67" r="1.6"/></g>
+            <path d="M33-122 V-136" stroke="#e8e2ff" stroke-width="1.4"/><path d="M33-136 L48-132 33-128Z" fill="#f0c75e"/>
+            <path d="M-23-6 V-18 A6 6 0 0 1-11-18 V-6Z" fill="#7a3d22"/>
+            <g fill="#fff3c4">
+              <path d="M-36-30 v-6 a2.5 2.5 0 0 1 5 0 v6Z"/><path d="M-4-30 v-6 a2.5 2.5 0 0 1 5 0 v6Z"/><path d="M8-30 v-6 a2.5 2.5 0 0 1 5 0 v6Z"/>
+              <path d="M-13-56 v-6 a2 2 0 0 1 4 0 v6Z"/><path d="M-55-34 v-7 a2 2 0 0 1 4 0 v7Z"/>
+              <path d="M30-62 v-8 a3 3 0 0 1 6 0 v8Z"/><path d="M30-38 v-8 a3 3 0 0 1 6 0 v8Z"/><path d="M49-26 v-6 a2 2 0 0 1 4 0 v6Z"/>
+            </g>
+          </g>
+        </defs>
+        <ellipse cx="800" cy="104" rx="240" ry="200" fill="url(#beam)"/>
+        <g class="ff"><circle cx="120" cy="40" r="2.2" fill="#fff"/><circle cx="380" cy="28" r="1.8" fill="#dff3ff"/><circle cx="610" cy="20" r="2.2" fill="#fff"/><circle cx="760" cy="12" r="1.6" fill="#fff"/><circle cx="870" cy="30" r="2" fill="#dff3ff"/><circle cx="1010" cy="18" r="2.2" fill="#fff"/></g>
+        <g class="ff ff2"><circle cx="60" cy="22" r="1.6" fill="#fff"/><circle cx="300" cy="50" r="2" fill="#dff3ff"/><circle cx="540" cy="40" r="1.8" fill="#fff"/><circle cx="700" cy="36" r="2.2" fill="#fff"/><circle cx="930" cy="50" r="1.6" fill="#fff"/><circle cx="1130" cy="30" r="2" fill="#fff"/></g>
+        <path d="M380 104 C470 96 560 100 650 98 S760 96 860 100 980 98 1060 104 Z" fill="#14306f"/>
+        <g transform="translate(800 107) scale(.72)"><circle cy="-50" r="90" fill="url(#glow)" opacity=".35"/><use href="#castle"/></g>
+        <rect x="0" y="104" width="1200" height="46" fill="url(#lake)"/>
+        <rect x="822" y="104" width="16" height="46" fill="url(#streak)"/>
+        <g transform="translate(800 107) scale(.72 -.72)" opacity=".28"><use href="#castle"/></g>
+        <g stroke="#bfe3ff" stroke-linecap="round" opacity=".5" class="tw">
+          <path d="M700 114 H740 M850 118 H900 M760 126 H780 M820 124 H860 M560 120 H600 M980 128 H1020 M640 134 H680"/>
+        </g>
+        <g fill="#132f6a"><use href="#pine" transform="translate(-13 90) scale(1.09)"/><use href="#pine" transform="translate(7 90) scale(1.14)"/><use href="#pine" transform="translate(37 90) scale(0.94)"/><use href="#pine" transform="translate(60 90) scale(0.96)"/><use href="#pine" transform="translate(81 91) scale(0.93)"/><use href="#pine" transform="translate(96 91) scale(1.03)"/><use href="#pine" transform="translate(118 92) scale(1.16)"/><use href="#pine" transform="translate(147 93) scale(1.04)"/><use href="#pine" transform="translate(170 94) scale(1.15)"/><use href="#pine" transform="translate(186 95) scale(0.97)"/><use href="#pine" transform="translate(214 97) scale(1.28)"/><use href="#pine" transform="translate(236 98) scale(1.47)"/><use href="#pine" transform="translate(249 100) scale(1.25)"/><use href="#pine" transform="translate(271 101) scale(1.49)"/><use href="#pine" transform="translate(295 103) scale(1.23)"/><use href="#pine" transform="translate(317 105) scale(1.07)"/><use href="#pine" transform="translate(346 107) scale(1.22)"/><use href="#pine" transform="translate(369 110) scale(1.09)"/></g>
+        <path d="M0 150 V96 C80 90 170 98 250 104 S360 112 420 124 470 140 520 150Z" fill="#0c1d4f"/>
+        <g fill="#071331"><use href="#pine" transform="translate(-1 102) scale(1.23)"/><use href="#pine" transform="translate(21 102) scale(1.36)"/><use href="#pine" transform="translate(30 102) scale(1.60)"/><use href="#pine" transform="translate(54 102) scale(1.53)"/><use href="#pine" transform="translate(70 103) scale(1.58)"/><use href="#pine" transform="translate(88 103) scale(1.64)"/><use href="#pine" transform="translate(105 104) scale(1.51)"/><use href="#pine" transform="translate(118 104) scale(1.35)"/><use href="#pine" transform="translate(135 105) scale(1.66)"/><use href="#pine" transform="translate(153 105) scale(1.16)"/><use href="#pine" transform="translate(171 106) scale(1.47)"/><use href="#pine" transform="translate(187 107) scale(1.61)"/><use href="#pine" transform="translate(201 108) scale(1.53)"/><use href="#pine" transform="translate(223 109) scale(1.18)"/><use href="#pine" transform="translate(239 110) scale(1.22)"/><use href="#pine" transform="translate(258 112) scale(1.21)"/><use href="#pine" transform="translate(337 119) scale(1.40)"/><use href="#pine" transform="translate(358 121) scale(1.64)"/><use href="#pine" transform="translate(375 123) scale(1.34)"/><use href="#pine" transform="translate(394 125) scale(1.52)"/><use href="#pine" transform="translate(405 127) scale(1.15)"/></g>
+        <g transform="translate(302 118) scale(1.15)">
+          <path d="M-30 0 Q-27-6-18-5 Q-18-15-9-18 Q-3-21-1-27 L-2-34 L-4-41 L0-36 L1-41 L4-35 L13-42 L13.5-39.5 L7-31 Q10-24 8-15 L7 0 L3.5 0 L3.5-9 Q1-6-2 0 L-14 0 Q-22 2-30 0Z" fill="#050d26"/>
+          <path d="M-9-18 Q-3-21-1-27 L-2-34 L-4-41" stroke="#4a68b8" stroke-width=".9" fill="none" opacity=".85"/>
+          <circle cx="4.2" cy="-36.2" r=".9" fill="#ffd97a"/>
+        </g>
+        <path d="M1200 150 V100 C1140 98 1070 106 1020 116 S960 138 930 150Z" fill="#0c1d4f"/>
+        <g fill="#f0c75e" opacity=".9">
+          <circle cx="330" cy="112" r="2"/><circle cx="355" cy="117" r="1.8"/><circle cx="378" cy="123" r="1.6"/><circle cx="398" cy="130" r="1.4"/>
+        </g>
+        <g transform="translate(1110 112)">
+          <path d="M-46 2 Q-24-10 0-2 V8 Q-24 0-46 12Z" fill="#fff6dc"/>
+          <path d="M46 2 Q24-10 0-2 V8 Q24 0 46 12Z" fill="#f4e7c2"/>
+          <path d="M0-2 V8" stroke="#c9a54a" stroke-width="2"/>
+          <g fill="#f0c75e" class="tw"><use href="#spark" x="-8" y="-20"/><use href="#spark" x="10" y="-38"/><use href="#spark" x="-4" y="-58"/><use href="#spark" x="16" y="-74"/></g>
+          <g fill="#fff" class="tw tw2"><circle cx="2" cy="-28" r="1.6"/><circle cx="-10" cy="-46" r="1.3"/><circle cx="8" cy="-64" r="1.5"/></g>
+        </g>
+      </svg>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Binders"></nav>
+  </div>
+</header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0}
+.tools input,.tools select{height:44px;border:1px solid var(--line);background:var(--page);border-radius:10px;padding:0 12px;font-size:16px}
+.tools input{flex:1 1 220px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--page)}
+.seg button{border:0;background:none;padding:0 14px;height:42px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{height:44px;border:0;border-radius:10px;padding:0 16px;font-weight:600;background:var(--pocket)}
+.btn.main{background:var(--acc);color:var(--accInk)}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.icon{width:44px;padding:0;font-size:20px}
+.notice{display:none;background:var(--page);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+.notice.on{display:block}
+</style>
+<div class="wrap">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Zoek op naam, set of nummer" aria-label="Zoeken">
+    <div class="seg" role="group" aria-label="Weergave">
+      <button id="vBinder" aria-pressed="true">Binder</button>
+      <button id="vWish" aria-pressed="false">Wensenlijst</button>
+    </div>
+    <button class="btn main" id="addBtn">+ Kaart toevoegen</button>
+    <button class="btn icon" id="setBtn" aria-label="Instellingen" title="Instellingen">⚙</button>
+  </div>
+  <div class="notice" id="notice"></div>
+</div>
+
+<style>
+.spread{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:0;background:var(--page);border-radius:14px;box-shadow:0 1px 0 var(--line),0 14px 34px -18px rgb(0 0 0/.35);overflow:hidden}
+.pg{padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
+.pg+.pg{border-left:2px solid var(--line);background:linear-gradient(90deg,rgb(0 0 0/.06),transparent 26px) var(--page)}
+.pnum{grid-column:1/-1;font-size:13px;color:var(--mut);margin-top:2px}
+.pocket{position:relative;aspect-ratio:63/88;border-radius:9px;background:var(--pocket);border:0;padding:0;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line),inset 0 10px 18px -12px rgb(255 255 255/.5);display:flex;flex-direction:column;justify-content:flex-end;text-align:left;transition:transform .15s}
+button.pocket:hover{transform:translateY(-3px)}
+.pocket img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pocket .ph{position:absolute;inset:0;padding:10px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(160deg,var(--pocket),light-dark(#dcd7cb,#34343c))}
+.ph .n{font:700 clamp(12px,1.6vw,16px)/1.15 var(--hf)}
+.ph .s{font-size:12px;color:var(--mut);line-height:1.3}
+.chip{position:relative;z-index:2;margin:6px;display:flex;gap:5px;align-items:center;align-self:flex-start;background:rgb(0 0 0/.72);color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px}
+.dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:#6b6b73}
+.o0{background:var(--red)}.o1{background:var(--acc);color:var(--accInk)}
+.up{color:#7ee08a}.dn{color:#ff9a9a}
+.pinfo{grid-column:1/-1;margin:-4px 0 0;font-size:13px;color:var(--mut)}
+.pinfo .up{color:#1f8a3a}.pinfo .dn{color:var(--red)}
+.add{border:2px dashed var(--line);background:transparent;box-shadow:none;align-items:center;justify-content:center;color:var(--mut);font-weight:600;font-size:14px;gap:4px}
+.add b{font-size:30px;line-height:1}
+.empty{opacity:.55}
+.pager{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 0 34px}
+.pager span{font-size:14px;color:var(--mut);min-width:9em;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;background:var(--page);padding:18px;border-radius:14px;margin-bottom:34px}
+.msg{grid-column:1/-1;color:var(--mut);padding:8px 2px}
+@media(max-width:600px){.pg{padding:10px;gap:8px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:8px}.chip{margin:4px;font-size:11px}}
+</style>
+<main class="wrap" id="main">
+  <div class="spread" style="--n:1"><div class="pg"><p class="pnum">Binder laden…</p></div></div>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:12px;background:rgb(0 0 0/.55)}
+.modal[hidden]{display:none}
+.sheet{background:var(--page);border-radius:16px;width:min(860px,100%);max-height:94vh;overflow:auto;padding:20px}
+.sheet.small{width:min(460px,100%)}
+.sheet h2{font-size:26px;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}.prev{max-width:220px;margin:0 auto}}
+.prev{aspect-ratio:63/88;border-radius:12px;background:var(--pocket);overflow:hidden;display:grid;place-items:center;color:var(--mut);text-align:center;font-size:14px;padding:0}
+.prev img{width:100%;height:100%;object-fit:cover}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fields .w{grid-column:1/-1}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+label input,label select,label textarea{font-size:16px;font-weight:400;color:var(--ink);height:44px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--bg)}
+label textarea{height:70px;padding:8px 10px;resize:vertical}
+.check{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:500;font-size:15px}
+.check input{width:22px;height:22px}
+.links{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin-top:10px}
+.links a{color:var(--red);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
+.acts div{display:flex;flex-wrap:wrap;gap:10px}
+.photoBtn{margin-top:10px;width:100%}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:500;max-width:90vw}
+.toast[hidden]{display:none}
+.blist{display:grid;gap:8px;margin:8px 0 4px}
+.blist div{display:flex;flex-wrap:wrap;gap:8px}
+.blist select{height:44px;border:1px solid var(--line);border-radius:9px;padding:0 8px;background:var(--bg);font-size:16px}
+.blist input{flex:1 1 160px;height:44px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--bg);font-size:16px}
+</style>
+<div class="modal" id="cardModal" hidden>
+  <form class="sheet" id="cardForm" novalidate>
+    <h2 id="cTitle">Kaart toevoegen</h2>
+    <div class="cols">
+      <div>
+        <div class="prev" id="prev">Nog geen foto</div>
+        <input type="file" id="file" accept="image/*" hidden>
+        <button type="button" class="btn main photoBtn" id="photoBtn">📷 Foto nemen of kiezen</button>
+        <button type="button" class="btn photoBtn" id="fixBtn" hidden>Foto opnieuw rechtzetten</button>
+        <div class="links" id="links"></div>
+      </div>
+      <div class="fields">
+        <label class="w">Naam van de kaart<input id="fName" required placeholder="bv. Zacian V"></label>
+        <label>Set<input id="fSet" placeholder="bv. Ascended Heroes" list="setList"></label>
+        <label>Nummer<input id="fNum" placeholder="bv. 138/202"></label>
+        <label>Zeldzaamheid<input id="fRar" list="rarList" placeholder="bv. Ultra Rare"></label>
+        <label>Staat<select id="fCond"><option>Near Mint</option><option>Lightly Played</option><option>Moderately Played</option><option>Heavily Played</option><option>Beschadigd</option><option>Gegradeerd</option></select></label>
+        <label>Waarde (€)<input id="fVal" inputmode="decimal" placeholder="0,00"></label>
+        <p class="pinfo" id="pinfo"></p>
+        <div class="w psrc" id="psrc"><div class="psrcTop"><button type="button" class="btn" id="srcBtn">🔎 Koppel prijsbron</button><span id="srcInfo"></span></div><div class="srcList" id="srcList"></div></div>
+        <label class="w">Binder<select id="fBinder"></select></label>
+        <label class="w">Notitie<textarea id="fNote" placeholder="bv. getrokken uit ETB, PSA 10 kandidaat"></textarea></label>
+        <label class="check w"><input type="checkbox" id="fWish"> Op de wensenlijst (we hebben hem nog niet)</label>
+      </div>
+    </div>
+    <div class="acts">
+      <div id="moveBox"><button type="button" class="btn" id="mvUp">← Eerder</button><button type="button" class="btn" id="mvDn">Later →</button><button type="button" class="btn" id="delBtn">Verwijderen</button></div>
+      <div><button type="button" class="btn" id="cancel">Annuleren</button><button type="submit" class="btn main" id="saveBtn">Opslaan</button></div>
+    </div>
+  </form>
+</div>
+<datalist id="rarList"></datalist>
+<datalist id="setList"></datalist>
+
+<div class="modal" id="setModal" hidden>
+  <form class="sheet small" id="setForm">
+    <h2>Instellingen</h2>
+    <p style="margin:0 0 6px;color:var(--mut)">Aangemeld als <b id="acct"></b></p>
+    <div class="acctRow"><button type="button" class="btn" id="refreshBtn">Prijzen nu bijwerken</button><button type="button" class="btn" id="logoutBtn">Uitloggen</button></div>
+    <p style="margin:16px 0 0;font-weight:600">Binders</p>
+    <div class="blist" id="blist"></div>
+    <div class="acts"><span></span><div><button type="button" class="btn" id="setCancel">Annuleren</button><button type="submit" class="btn main">Opslaan</button></div></div>
+  </form>
+</div>
+
+<div class="modal" id="binModal" hidden>
+  <form class="sheet small" id="binForm">
+    <h2>Nieuwe binder</h2>
+    <div class="fields">
+      <label class="w">Naam<input id="bName" placeholder="bv. Delta Reign master set"></label>
+      <label class="w">Thema<select id="bTheme"></select></label>
+    </div>
+    <div class="acts"><span></span><div><button type="button" class="btn" id="binCancel">Annuleren</button><button type="submit" class="btn main">Aanmaken</button></div></div>
+  </form>
+</div>
+<style>
+.crop{position:relative;width:fit-content;max-width:100%;margin:0 auto;touch-action:none;user-select:none}
+.crop img{display:block;max-width:100%;max-height:62vh;border-radius:8px}
+.crop svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.crop polygon{fill:rgb(255 203 5/.12);stroke:var(--acc);stroke-width:3;vector-effect:non-scaling-stroke}
+.hd{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center;cursor:grab;touch-action:none}
+.hd::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px #16161a}
+.scanMsg{margin:12px 0 0;font-size:15px;min-height:1.5em}
+.scanMsg.busy::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid var(--mut);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-1px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<div class="modal" id="cropModal" hidden>
+  <div class="sheet">
+    <h2>Kaart rechtzetten</h2>
+    <p style="margin:-6px 0 12px;color:var(--mut)">Sleep de vier punten naar de hoeken van de kaart. De foto wordt dan rechtgezet en bijgesneden tot exact kaartformaat.</p>
+    <div class="crop" id="crop"><img id="cropImg" alt="Je foto"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon id="poly"/></svg></div>
+    <p class="scanMsg" id="scanMsg"></p>
+    <div class="acts"><button type="button" class="btn" id="cropReset">Hoeken resetten</button><div><button type="button" class="btn" id="cropCancel">Annuleren</button><button type="button" class="btn main" id="cropOk">Bijsnijden</button></div></div>
+  </div>
+</div>
+<style>
+.fab{display:none;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;width:64px;height:64px;border-radius:50%;border:0;background:var(--acc);color:var(--accInk);font-size:28px;box-shadow:0 10px 26px rgb(0 0 0/.35);place-items:center}
+@media(max-width:600px){
+  .band{padding-top:calc(16px + env(safe-area-inset-top))}
+  .band h1{font-size:30px}
+  .band p{font-size:14px;margin-top:4px}
+  .top{gap:12px}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;width:100%}
+  .stat b{font-size:22px}
+  .show{width:100%;justify-content:center;padding:6px 0 4px}
+  .tabs{margin-top:14px}
+  .tabs button{padding:10px 14px}
+  .tools{gap:8px;padding:12px 0}
+  .tools input{flex:1 1 100%}
+  .seg{flex:1}.seg button{flex:1}
+  #addBtn{display:none}
+  .fab{display:grid}
+  .pager{padding-bottom:100px}
+  .grid{margin-bottom:100px}
+  .modal{padding:0;place-items:end stretch}
+  .sheet,.sheet.small{width:100%;max-height:94dvh;border-radius:18px 18px 0 0;padding:16px 16px calc(12px + env(safe-area-inset-bottom))}
+  .sheet h2{font-size:22px}
+  .acts{position:sticky;bottom:calc(-12px - env(safe-area-inset-bottom));background:var(--page);padding:10px 0 4px;margin-top:12px;z-index:3}
+  .acts .btn{flex:1 1 auto}
+  .crop img{max-height:52dvh}
+}
+</style>
+<style>
+.psrc{display:grid;gap:8px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
+.psrcTop{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#srcInfo{font-size:13px;color:var(--mut);flex:1 1 200px}
+.srcList{display:grid;gap:6px;max-height:260px;overflow:auto}
+.srcList:empty{display:none}
+.srcList button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 10px;min-height:44px}
+.srcList b{font-size:14px}.srcList span{grid-column:1;font-size:12px;color:var(--mut)}.srcList em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:700}
+.acctRow{display:flex;flex-wrap:wrap;gap:10px}
+.auth{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));background:var(--bandBg),var(--band);overflow:auto}
+.auth[hidden]{display:none}
+.auth form{width:min(420px,100%);background:var(--page);border-radius:18px;padding:22px;display:grid;gap:12px;box-shadow:0 20px 50px rgb(0 0 0/.35)}
+.auth h1{font-size:30px;font-weight:var(--hw)}
+.auth h2{font-size:18px;margin:4px 0 0}
+.auth .lead{margin:0;color:var(--mut);font-size:15px}
+.auth .msg{grid-column:auto;padding:0;min-height:1.2em;color:var(--red);font-size:14px}
+.linkBtn{background:none;border:0;color:var(--red);font-weight:600;padding:8px 0;text-align:left;min-height:44px}
+</style>
+<div class="auth" id="auth" hidden>
+  <form id="authForm" novalidate>
+    <h1>Onze kaartenbinder</h1>
+    <p class="lead">Jullie gedeelde verzameling. Log in met je e-mailadres.</p>
+    <h2 id="aTitle">Inloggen</h2>
+    <label id="aEmailWrap">E-mailadres<input id="aEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="none"></label>
+    <label id="aPassWrap">Wachtwoord<input id="aPass" type="password" autocomplete="current-password"></label>
+    <p class="msg" id="authMsg" role="status"></p>
+    <button class="btn main" id="aGo" type="submit">Inloggen</button>
+    <button class="linkBtn" id="aForgot" type="button">Wachtwoord vergeten?</button>
+    <button class="linkBtn" id="aSwitch" type="button">Nog geen account? Maak er een aan</button>
+  </form>
+</div>
+<button class="fab" id="fab" aria-label="Kaart scannen" title="Kaart scannen">📷</button>
+<input type="file" id="camFile" accept="image/*" capture="environment" hidden>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="supabase.js"></script>
+<script>
+{
+const SUPA_URL='https://syxebcjjzvlufosomquw.supabase.co';
+const SUPA_KEY='sb_publishable_PnGbxncg1zAKDMFMqVrmRw_McFZqaaN';
+const ALLOWED=['gilles.vandyck45@gmail.com','emma.willems23@gmail.com'];
+const sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR'});
+const eur=n=>fmt.format(n||0);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const S={cards:[],binders:[],urls:{},ready:false,binder:store.get('bnd')||'main',page:0,view:'binder',q:'',edit:null,blob:null,src:null,pick:null,delArm:false,user:null,started:false};
+
+const THEMES={
+  pokemon:{label:'Pokémon',color:'#d62839',sub:'Jullie gedeelde Pokémon-verzameling, altijd up-to-date voor jullie allebei.',name:'bv. Zacian V',set:'bv. Ascended Heroes',
+    sets:['Delta Reign','30th Celebration','30th Classic Collection','Pitch Black','Chaos Rising','Perfect Order','Ascended Heroes','Phantasmal Flames','Mega Evolution','Astral Radiance'],
+    rar:['Common','Uncommon','Rare','Holo Rare','Double Rare','Ultra Rare','Illustration Rare','Special Illustration Rare','Mega Attack Rare','Mega Hyper Rare','Hyper Rare','Classic Collection','Trainer Gallery','Promo']},
+  voetbal:{label:'Voetbal',color:'#1d6b35',sub:'Jullie voetbalkaarten, van rookie tot topscorer.',name:'bv. Kevin De Bruyne',set:'bv. Topps Chrome UEFA Club Competitions',
+    sets:['Topps Chrome UEFA Club Competitions','Topps UEFA Club Competitions','Topps Match Attax','Topps Merlin','Panini Prizm','Panini Select','Panini Donruss','Panini Adrenalyn XL'],
+    rar:['Base','Rookie (RC)','Parallel','Refractor','Insert','Genummerd (/99)','Autograph','Patch / Relic','Limited Edition','Promo']},
+  disney:{label:'Disney',color:'#0d1d55',sub:'Jullie Disney-kaarten, met een beetje magie in elk vakje.',name:'bv. Elsa',set:'bv. Disney Lorcana-set',
+    sets:['The First Chapter','Rise of the Floodborn','Into the Inklands',"Ursula's Return",'Shimmering Skies','Azurite Sea','Archazia’s Island','Winterspell'],
+    rar:['Common','Uncommon','Rare','Super Rare','Legendary','Epic','Enchanted','Iconic','Promo']}
+};
+const binders=()=>{const b=[...S.binders].sort((a,b)=>(a.created||0)-(b.created||0));return b.length?b:[{id:'main',name:'Pokémon',theme:'pokemon'}]};
+const themeOf=id=>{const t=binders().find(b=>b.id===(id||'main'))?.theme;return THEMES[t]?t:'pokemon'};
+const themeOpts=sel=>Object.entries(THEMES).map(([k,v])=>`<option value="${k}" ${k===sel?'selected':''}>${esc(v.label)}</option>`).join('');
+function applyTheme(){const t=themeOf(S.binder);if(document.documentElement.dataset.bt!==t)document.documentElement.dataset.bt=t;$('#sub').textContent=THEMES[t].sub;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEMES[t].color}
+function fillLists(t){const T=THEMES[t];$('#setList').innerHTML=T.sets.map(s=>`<option>${esc(s)}</option>`).join('');$('#rarList').innerHTML=T.rar.map(s=>`<option>${esc(s)}</option>`).join('');$('#fName').placeholder=T.name;$('#fSet').placeholder=T.set}
+
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3600)}
+function notice(t){const e=$('#notice');e.textContent=t||'';e.classList.toggle('on',!!t)}
+const errMsg=e=>{const m=String(e?.message||e||'');
+  if(/Invalid login credentials/i.test(m))return 'E-mailadres of wachtwoord klopt niet.';
+  if(/Email not confirmed/i.test(m))return 'Bevestig eerst je e-mailadres via de mail die je kreeg.';
+  if(/rate limit|too many/i.test(m))return 'Even te veel pogingen. Probeer het over een uurtje opnieuw.';
+  if(/Password should be at least/i.test(m))return 'Kies een wachtwoord van minstens 8 tekens.';
+  if(/already registered/i.test(m))return 'Er bestaat al een account met dit adres. Log in of kies "Wachtwoord vergeten".';
+  if(/Failed to fetch|NetworkError/i.test(m))return 'Geen verbinding. Controleer je internet.';
+  return m||'Er ging iets mis.'};
+
+/* --- rijen <-> kaarten --- */
+const fromRow=r=>({id:r.id,binder:r.binder||'main',name:r.name,set:r.set||'',num:r.num||'',rarity:r.rarity||'',cond:r.cond||'Near Mint',value:Number(r.value)||0,note:r.note||'',wish:!!r.wish,photo:r.photo||'',pos:Number(r.pos)||0,added:Number(r.added)||0,priceDate:r.price_date||'',priceSrc:r.price_src||'',priceHistory:Array.isArray(r.price_history)?r.price_history:[],ext:r.ext_id||''});
+const toRow=c=>({id:c.id,binder:c.binder,name:c.name,set:c.set,num:c.num,rarity:c.rarity,cond:c.cond,value:c.value,note:c.note,wish:c.wish,photo:c.photo,pos:c.pos,added:c.added,price_date:c.priceDate||null,price_src:c.priceSrc||null,price_history:c.priceHistory||[],ext_id:c.ext||null,updated_at:new Date().toISOString()});
+
+/* --- prijzen & weekverschil --- */
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date());
+const nlDate=s=>{const [y,m,d]=String(s).split('-');return d&&m?`${+d}/${+m}`:''};
+function refPrice(c){
+  const h=(c.priceHistory||[]).filter(x=>x&&x.d&&typeof x.v==='number').sort((a,b)=>a.d<b.d?-1:1);
+  if(!h.length)return null;
+  const w=new Date();w.setDate(w.getDate()-7);const wk=iso(w);
+  let r=null;for(const x of h)if(x.d<=wk)r=x;
+  if(!r)r=h[0];
+  return r.d<today()?r:null;
+}
+function delta(c){const r=refPrice(c);if(!r)return null;const v=+c.value||0;return {abs:v-r.v,pct:r.v?(v-r.v)/r.v*100:0,since:r.d,base:r.v}}
+const pct=p=>(p>0?'+':'')+p.toFixed(1).replace('.',',')+'%';
+function arrow(d){if(!d||Math.abs(d.abs)<0.005)return '';return `<span class="${d.abs>0?'up':'dn'}">${d.abs>0?'▲':'▼'}${esc(Math.abs(d.pct).toFixed(0))}%</span>`}
+
+/* --- foto's --- */
+function photoUrl(c){if(!c.photo)return '';if(c.photo.startsWith('seed:'))return 'seed/'+c.photo.slice(5);return S.urls[c.photo]||''}
+async function signPhotos(){
+  const need=[...new Set(S.cards.map(c=>c.photo).filter(p=>p&&!p.startsWith('seed:')&&!S.urls[p]))];
+  if(!need.length)return;
+  const {data,error}=await sb.storage.from('photos').createSignedUrls(need,60*60*24*7);
+  if(error||!data)return;
+  for(const d of data)if(d.signedUrl&&d.path)S.urls[d.path]=d.signedUrl;
+  render();
+}
+
+function pocket(c){
+  const u=photoUrl(c);
+  const img=u?`<img src="${esc(u)}" alt="${esc(c.name)}" loading="lazy">`:`<span class="ph"><span class="n">${esc(c.name)}</span><span class="s">${esc([c.set,c.num].filter(Boolean).join(' · '))}</span><span class="s">${esc(c.rarity||'')}</span></span>`;
+  return `<button class="pocket" data-id="${esc(c.id)}" title="${esc(c.name)}">${img}${c.value>0?`<span class="chip">${esc(eur(c.value))}${arrow(delta(c))}</span>`:''}</button>`;
+}
+const addPocket=(wish)=>`<button class="pocket add" data-add="${wish?1:0}"><b>+</b>${wish?'Wens':'Kaart'}</button>`;
+function filtered(list){const q=S.q.trim().toLowerCase();return list.filter(c=>!q||[c.name,c.set,c.num,c.rarity,c.note].join(' ').toLowerCase().includes(q))}
+
+function renderHead(){
+  if(S.ready&&!binders().some(b=>b.id===S.binder))S.binder=binders()[0].id;
+  applyTheme();
+  const inB=c=>c.binder===S.binder;
+  const have=S.cards.filter(c=>!c.wish&&inB(c));
+  $('#sCount').textContent=S.ready?have.length:'–';
+  $('#sValue').textContent=S.ready?eur(have.reduce((s,c)=>s+(+c.value||0),0)):'–';
+  $('#sWish').textContent=S.ready?S.cards.filter(c=>c.wish&&inB(c)).length:'–';
+  {const top=have.filter(c=>photoUrl(c)).sort((a,b)=>(+b.value||0)-(+a.value||0)).slice(0,3);
+   if(top.length===3)top.splice(0,2,top[1],top[0]);
+   $('#show').innerHTML=top.map(c=>`<button data-id="${esc(c.id)}" title="${esc(c.name)}${c.value>0?' · '+esc(eur(c.value)):''}"><img src="${esc(photoUrl(c))}" alt="${esc(c.name)}"></button>`).join('')}
+  {let ch=0,base=0,n=0;for(const c of have){const d=delta(c);if(d){ch+=d.abs;base+=d.base;n++}}
+   $('#sWeek').textContent=!S.ready?'–':n?`${ch>=0?'▲':'▼'} ${eur(Math.abs(ch))}`:'–';
+   $('#sWeekL').textContent=n?`deze week (${base?pct(ch/base*100):'0%'})`:'deze week (nog geen prijzen)'}
+  $('#tabs').innerHTML=binders().map(b=>`<button data-b="${esc(b.id)}" aria-pressed="${b.id===S.binder}">${esc(b.name)} <small>(${S.cards.filter(c=>!c.wish&&c.binder===b.id).length})</small></button>`).join('')+`<button class="ghost" id="newBin">+ Nieuwe binder</button>`;
+  $('#vBinder').setAttribute('aria-pressed',S.view==='binder');
+  $('#vWish').setAttribute('aria-pressed',S.view==='wish');
+}
+function per(){return innerWidth>=900?2:1}
+function renderMain(){
+  const m=$('#main');
+  if(!S.ready)return;
+  if(S.view==='wish'||S.q.trim()){
+    const wish=S.view==='wish';
+    const list=filtered(S.cards.filter(c=>(wish?c.wish:!c.wish)&&c.binder===S.binder)).sort((a,b)=>a.pos-b.pos);
+    const head=S.q.trim()?`<p class="msg">${list.length} kaart${list.length===1?'':'en'} gevonden voor “${esc(S.q.trim())}”${wish?' op de wensenlijst':' in deze binder'}.</p>`:(list.length?'':`<p class="msg">De wensenlijst is leeg. Voeg kaarten toe die jullie nog zoeken.</p>`);
+    m.innerHTML=`<div class="grid">${head}${list.map(pocket).join('')}${wish&&!S.q.trim()?addPocket(true):''}</div>`;
+    return;
+  }
+  const list=S.cards.filter(c=>!c.wish&&c.binder===S.binder).sort((a,b)=>a.pos-b.pos);
+  const n=per(),pages=Math.max(1,Math.ceil((list.length+1)/9)),spreads=Math.ceil(pages/n);
+  if(S.page>=spreads)S.page=spreads-1;if(S.page<0)S.page=0;
+  let html='';
+  for(let k=0;k<n;k++){
+    const p=S.page*n+k;if(p>=pages&&k>0){html+=`<div class="pg"></div>`;continue}
+    let cells='';
+    for(let i=0;i<9;i++){const idx=p*9+i,c=list[idx];cells+=c?pocket(c):idx===list.length?addPocket(false):`<div class="pocket empty"></div>`}
+    html+=`<div class="pg">${cells}<p class="pnum">Pagina ${p+1}</p></div>`;
+  }
+  const first=S.page*n+1,last=Math.min(pages,first+n-1);
+  m.innerHTML=`<div class="spread" style="--n:${n}">${html}</div><div class="pager"><button class="btn" id="prevP" ${S.page===0?'disabled':''}>← Vorige</button><span>Pagina ${first}${last>first?'–'+last:''} van ${pages}</span><button class="btn" id="nextP" ${S.page>=spreads-1?'disabled':''}>Volgende →</button></div>`;
+}
+function render(){renderHead();renderMain()}
+
+/* --- kaart-dialoog --- */
+function fillSelects(c){$('#fBinder').innerHTML=binders().map(b=>`<option value="${esc(b.id)}" ${b.id===(c?.binder||S.binder)?'selected':''}>${esc(b.name)}</option>`).join('')}
+function setPrev(src){const p=$('#prev');if(src){p.innerHTML='';const i=document.createElement('img');i.src=src;i.alt='';p.append(i)}else p.textContent='Nog geen foto'}
+function setLinks(){
+  const q=[$('#fName').value,$('#fNum').value].filter(Boolean).join(' ').trim();
+  const t=themeOf($('#fBinder').value||S.binder),e=encodeURIComponent(q),a=(h,l)=>`<a href="${h}" target="_blank" rel="noopener">${l}</a>`;
+  $('#links').innerHTML=!q?'':t==='voetbal'
+    ?a(`https://www.ebay.com/sch/i.html?_nkw=${e}&LH_Sold=1&LH_Complete=1`,'Verkochte prijzen op eBay')+a(`https://www.130point.com/sales/?search=${e}`,'Prijzen op 130point')
+    :t==='disney'
+    ?a(`https://www.cardmarket.com/nl/Lorcana/Products/Search?searchString=${e}`,'Prijs op Cardmarket')+a(`https://www.tcgplayer.com/search/lorcana-tcg/product?q=${e}`,'Prijs op TCGplayer')
+    :a(`https://www.cardmarket.com/nl/Pokemon/Products/Search?searchString=${e}`,'Prijs op Cardmarket')+a(`https://www.tcgplayer.com/search/pokemon/product?q=${e}`,'Prijs op TCGplayer');
+}
+function srcState(c){
+  const t=themeOf($('#fBinder').value||S.binder);
+  const box=$('#psrc');$('#srcList').innerHTML='';
+  if(t==='voetbal'){box.hidden=false;$('#srcBtn').hidden=true;$('#srcInfo').textContent='Voor voetbalkaarten bestaat geen gratis prijsbron: vul de waarde zelf in (zie de eBay-link).';return}
+  box.hidden=false;$('#srcBtn').hidden=false;
+  const ext=S.pick?.ext||c?.ext;
+  $('#srcInfo').textContent=ext?(S.pick?`Gekoppeld: ${S.pick.set} · ${S.pick.num}. De prijs wordt elke ochtend bijgewerkt.`:'Gekoppeld aan de prijsbron: de prijs wordt elke ochtend bijgewerkt.'):'Nog niet gekoppeld: koppel de kaart om de prijs elke ochtend automatisch bij te werken.';
+  $('#srcBtn').textContent=ext?'🔎 Andere versie kiezen':'🔎 Koppel prijsbron';
+}
+function openCard(id,wish){
+  if(!S.ready){toast('De binder is nog aan het laden.');return}
+  const c=id?S.cards.find(x=>x.id===id):null;
+  S.edit=c?c.id:null;S.blob=null;S.src=null;S.pick=null;S.delArm=false;
+  $('#cTitle').textContent=c?c.name:(wish?'Wens toevoegen':'Kaart toevoegen');
+  $('#fName').value=c?.name||'';$('#fSet').value=c?.set||'';$('#fNum').value=c?.num||'';$('#fRar').value=c?.rarity||'';
+  $('#fCond').value=c?.cond||'Near Mint';$('#fVal').value=c?.value?String(c.value).replace('.',','):'';
+  $('#fNote').value=c?.note||'';$('#fWish').checked=c?!!c.wish:!!wish;
+  fillSelects(c);fillLists(themeOf(c?.binder||S.binder));setPrev(c?photoUrl(c):'');setLinks();srcState(c);
+  {const d=c?delta(c):null,pi=$('#pinfo');
+   pi.innerHTML=c?.priceDate?`Prijs bijgewerkt op ${esc(nlDate(c.priceDate))}${c.priceSrc?' via '+esc(c.priceSrc):''}${d&&Math.abs(d.abs)>=0.005?` · sinds ${esc(nlDate(d.since))}: <span class="${d.abs>0?'up':'dn'}">${d.abs>0?'▲':'▼'} ${esc(eur(Math.abs(d.abs)))} (${esc(pct(d.pct))})</span>`:''}`:''}
+  $('#moveBox').style.visibility=c?'visible':'hidden';$('#delBtn').textContent='Verwijderen';
+  $('#fixBtn').hidden=!c?.photo;
+  $('#cardModal').hidden=false;
+}
+function closeCard(){$('#cardModal').hidden=true;S.edit=null;S.blob=null;S.src=null;S.pick=null}
+
+async function shrink(file,max=1100){
+  const url=URL.createObjectURL(file);
+  try{const img=new Image();img.src=url;await img.decode();
+    const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+    const cv=document.createElement('canvas');cv.width=Math.round(img.naturalWidth*k);cv.height=Math.round(img.naturalHeight*k);
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    return await new Promise(r=>cv.toBlob(r,'image/jpeg',.86));
+  }finally{URL.revokeObjectURL(url)}
+}
+
+async function saveCard(e){
+  e.preventDefault();
+  const name=$('#fName').value.trim();if(!name){$('#fName').focus();toast('Geef de kaart een naam.');return}
+  const btn=$('#saveBtn');btn.disabled=true;
+  try{
+    const old=S.edit?S.cards.find(x=>x.id===S.edit):null;
+    const id=old?.id||uid();
+    let photo=old?.photo||'';
+    if(S.blob){
+      btn.textContent='Foto uploaden…';
+      const path=`${id}-${Date.now()}.jpg`;
+      const {error}=await sb.storage.from('photos').upload(path,S.blob,{contentType:'image/jpeg',upsert:false});
+      if(error)throw error;
+      if(photo&&!photo.startsWith('seed:'))sb.storage.from('photos').remove([photo]).catch(()=>{});
+      photo=path;
+    }
+    const val=parseFloat($('#fVal').value.replace(/\s/g,'').replace(',','.'));
+    const wish=$('#fWish').checked,binder=$('#fBinder').value;
+    const c={...(old||{}),id,name,set:$('#fSet').value.trim(),num:$('#fNum').value.trim(),rarity:$('#fRar').value.trim(),cond:$('#fCond').value,value:isFinite(val)?Math.round(val*100)/100:0,binder,note:$('#fNote').value.trim(),wish,photo,
+      pos:old&&old.wish===wish&&old.binder===binder?old.pos:Date.now(),added:old?.added||Date.now()};
+    if(S.pick){
+      c.ext=S.pick.ext;
+      if(S.pick.value!=null&&(!isFinite(val)||val===0||Math.abs(val-S.pick.value)<0.005)){
+        c.value=S.pick.value;c.priceDate=today();c.priceSrc=S.pick.ext.startsWith('lorcast:')?'TCGplayer via Lorcast':'Cardmarket (trend)';
+        c.priceHistory=[...(c.priceHistory||[]).filter(x=>x.d!==today()),{d:today(),v:S.pick.value}];
+      }
+    }
+    btn.textContent='Opslaan…';
+    const {error}=await sb.from('cards').upsert(toRow(c));
+    if(error)throw error;
+    upsertLocal(c);
+    if(photo&&!photo.startsWith('seed:')&&S.blob){S.urls[photo]=URL.createObjectURL(S.blob)}
+    closeCard();render();toast(old?'Kaart bijgewerkt.':'Kaart toegevoegd.');
+  }catch(err){toast('Opslaan lukte niet: '+errMsg(err))}
+  finally{btn.disabled=false;btn.textContent='Opslaan'}
+}
+async function delCard(){
+  if(!S.delArm){S.delArm=true;$('#delBtn').textContent='Zeker verwijderen?';return}
+  const c=S.cards.find(x=>x.id===S.edit);if(!c)return;
+  try{const {error}=await sb.from('cards').delete().eq('id',c.id);if(error)throw error;
+    if(c.photo&&!c.photo.startsWith('seed:'))sb.storage.from('photos').remove([c.photo]).catch(()=>{});
+    S.cards=S.cards.filter(x=>x.id!==c.id);closeCard();render();toast('Kaart verwijderd.')}
+  catch(err){toast('Verwijderen lukte niet: '+errMsg(err))}
+}
+async function move(dir){
+  const c=S.cards.find(x=>x.id===S.edit);if(!c)return;
+  const list=S.cards.filter(x=>x.wish===c.wish&&x.binder===c.binder).sort((a,b)=>a.pos-b.pos);
+  const i=list.findIndex(x=>x.id===c.id),o=list[i+dir];if(!o){toast(dir<0?'Dit is al de eerste kaart.':'Dit is al de laatste kaart.');return}
+  try{const a=c.pos,b=o.pos===a?a+dir:o.pos;
+    let r=await sb.from('cards').update({pos:b}).eq('id',c.id);if(r.error)throw r.error;
+    r=await sb.from('cards').update({pos:a}).eq('id',o.id);if(r.error)throw r.error;
+    c.pos=b;o.pos=a;render();toast(dir<0?'Eén plaats naar voren gezet.':'Eén plaats naar achteren gezet.')}
+  catch(err){toast('Verplaatsen lukte niet: '+errMsg(err))}
+}
+
+/* --- prijsbron koppelen --- */
+async function searchSrc(){
+  const t=themeOf($('#fBinder').value||S.binder);
+  const q=[$('#fName').value.trim(),$('#fNum').value.trim().split('/')[0]].filter(Boolean).join(' ');
+  if(!$('#fName').value.trim()){toast('Vul eerst de naam van de kaart in.');$('#fName').focus();return}
+  const list=$('#srcList');list.innerHTML='<p class="msg">Zoeken…</p>';
+  try{
+    const {data,error}=await sb.functions.invoke('prices',{body:{action:'search',theme:t,q}});
+    if(error)throw error;
+    const res=data?.results||[];
+    if(!res.length){list.innerHTML='<p class="msg">Niets gevonden. Controleer de naam (in het Engels, zoals op de kaart).</p>';return}
+    list.innerHTML=res.map((r,i)=>`<button type="button" data-i="${i}"><b>${esc(r.name)}</b><span>${esc([r.set,r.num,r.rarity].filter(Boolean).join(' · '))}</span><em>${r.value!=null?esc(eur(r.value)):'geen prijs'}</em></button>`).join('');
+    list._res=res;
+  }catch(err){list.innerHTML=`<p class="msg">Zoeken lukte niet: ${esc(errMsg(err))}</p>`}
+}
+$('#srcBtn').addEventListener('click',searchSrc);
+$('#srcList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-i]');if(!b)return;const r=$('#srcList')._res?.[+b.dataset.i];if(!r)return;
+  S.pick=r;
+  if(!$('#fSet').value.trim())$('#fSet').value=r.set;
+  if(!$('#fNum').value.trim())$('#fNum').value=r.num;
+  if(!$('#fRar').value.trim()&&r.rarity)$('#fRar').value=r.rarity;
+  if(r.value!=null)$('#fVal').value=String(r.value).replace('.',',');
+  setLinks();srcState(S.edit?S.cards.find(x=>x.id===S.edit):null);
+  toast('Gekoppeld. Klik op Opslaan om te bewaren.');
+});
+
+/* --- instellingen & binders --- */
+function openSet(){
+  $('#acct').textContent=S.user?.email||'';
+  $('#blist').innerHTML=binders().map(x=>{const cnt=S.cards.filter(c=>c.binder===x.id).length;return `<div><input data-bn="${esc(x.id)}" value="${esc(x.name)}" aria-label="Naam binder"><select data-bt="${esc(x.id)}" aria-label="Thema">${themeOpts(THEMES[x.theme]?x.theme:'pokemon')}</select>${binders().length>1?`<button type="button" class="btn" data-bdel="${esc(x.id)}" ${cnt?'disabled title="Maak de binder eerst leeg"':''}>Verwijder</button>`:''}</div>`}).join('');
+  $('#setModal').hidden=false;
+}
+async function saveSet(e){
+  e.preventDefault();
+  try{
+    for(const inp of document.querySelectorAll('[data-bn]')){const id=inp.dataset.bn,b=S.binders.find(x=>x.id===id);if(!b)continue;
+      const v=inp.value.trim(),t=document.querySelector(`select[data-bt="${CSS.escape(id)}"]`).value,ch={};
+      if(v&&v!==b.name)ch.name=v;if(t!==b.theme)ch.theme=t;
+      if(Object.keys(ch).length){const {error}=await sb.from('binders').update(ch).eq('id',id);if(error)throw error;Object.assign(b,ch)}}
+    $('#setModal').hidden=true;render();toast('Instellingen opgeslagen.');
+  }catch(err){toast('Opslaan lukte niet: '+errMsg(err))}
+}
+async function saveBin(e){
+  e.preventDefault();const name=$('#bName').value.trim();if(!name){$('#bName').focus();return}
+  try{const b={id:uid(),name,theme:$('#bTheme').value,created:Date.now()};const {error}=await sb.from('binders').insert(b);if(error)throw error;
+    S.binders.push(b);S.binder=b.id;S.page=0;S.view='binder';store.set('bnd',b.id);$('#binModal').hidden=true;render();toast('Binder aangemaakt.')}
+  catch(err){toast('Aanmaken lukte niet: '+errMsg(err))}
+}
+$('#refreshBtn').addEventListener('click',async()=>{
+  const b=$('#refreshBtn');b.disabled=true;b.textContent='Prijzen bijwerken…';
+  try{const {data,error}=await sb.functions.invoke('prices',{body:{action:'update'}});if(error)throw error;
+    await loadAll();toast(`${data?.updated??0} prijzen bijgewerkt.`)}
+  catch(err){toast('Bijwerken lukte niet: '+errMsg(err))}
+  finally{b.disabled=false;b.textContent='Prijzen nu bijwerken'}
+});
+$('#logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();$('#setModal').hidden=true});
+
+/* --- events --- */
+$('#main').addEventListener('click',e=>{
+  const p=e.target.closest('[data-id]');if(p){openCard(p.dataset.id);return}
+  const a=e.target.closest('[data-add]');if(a){openCard(null,a.dataset.add==='1');return}
+  if(e.target.closest('#prevP')){S.page--;renderMain()}
+  if(e.target.closest('#nextP')){S.page++;renderMain()}
+});
+$('#tabs').addEventListener('click',e=>{
+  if(e.target.closest('#newBin')){$('#bName').value='';$('#bTheme').innerHTML=themeOpts('pokemon');$('#binModal').hidden=false;return}
+  const b=e.target.closest('[data-b]');if(b){S.binder=b.dataset.b;S.view='binder';S.page=0;store.set('bnd',S.binder);render()}
+});
+$('#show').addEventListener('click',e=>{const p=e.target.closest('[data-id]');if(p)openCard(p.dataset.id)});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;renderMain()});
+$('#vBinder').addEventListener('click',()=>{S.view='binder';render()});
+$('#vWish').addEventListener('click',()=>{S.view='wish';render()});
+$('#addBtn').addEventListener('click',()=>openCard(null,S.view==='wish'));
+$('#setBtn').addEventListener('click',openSet);
+$('#cardForm').addEventListener('submit',saveCard);
+$('#cancel').addEventListener('click',closeCard);
+$('#delBtn').addEventListener('click',delCard);
+$('#mvUp').addEventListener('click',()=>move(-1));
+$('#mvDn').addEventListener('click',()=>move(1));
+$('#fBinder').addEventListener('change',e=>{fillLists(themeOf(e.target.value));setLinks();S.pick=null;srcState(S.edit?S.cards.find(x=>x.id===S.edit):null)});
+$('#fName').addEventListener('input',setLinks);$('#fNum').addEventListener('input',setLinks);
+$('#photoBtn').addEventListener('click',()=>$('#file').click());
+async function handleFile(e){
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  let b;try{b=await shrink(f,1600)}catch(err){toast('Deze foto kan niet gelezen worden. Probeer een JPG of PNG.');return}
+  S.src=b;openCrop(b);
+}
+$('#file').addEventListener('change',handleFile);
+$('#camFile').addEventListener('change',handleFile);
+$('#fab').addEventListener('click',()=>{if(!S.ready)return;openCard(null,S.view==='wish');$('#camFile').click()});
+{let sx=0,sy=0;
+ $('#main').addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+ $('#main').addEventListener('touchend',e=>{
+   if(S.view!=='binder'||S.q.trim())return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+   if(Math.abs(dx)<60||Math.abs(dy)>45)return;
+   const b=$(dx<0?'#nextP':'#prevP');if(b&&!b.disabled){S.page+=dx<0?1:-1;renderMain()}
+ },{passive:true});}
+$('#fixBtn').addEventListener('click',async()=>{
+  if(S.src){openCrop(S.src);return}
+  const c=S.cards.find(x=>x.id===S.edit);const u=c&&photoUrl(c);if(!u)return;
+  try{const r=await fetch(u);S.src=await r.blob();openCrop(S.src)}catch(e){toast('De foto kon niet geladen worden.')}
+});
+
+/* --- rechtzetten --- */
+const DEF=[[.12,.08],[.88,.08],[.88,.92],[.12,.92]];
+let Q=DEF.map(p=>[...p]);
+function drawQuad(){
+  $('#poly').setAttribute('points',Q.map(([x,y])=>`${x*100},${y*100}`).join(' '));
+  document.querySelectorAll('.hd').forEach((h,i)=>{h.style.left=Q[i][0]*100+'%';h.style.top=Q[i][1]*100+'%'});
+}
+{
+  const box=$('#crop');
+  for(let i=0;i<4;i++){const h=document.createElement('div');h.className='hd';h.dataset.i=i;h.setAttribute('aria-label','Hoek '+(i+1));box.append(h)}
+  let drag=-1;
+  box.addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;drag=+h.dataset.i;h.setPointerCapture(e.pointerId);e.preventDefault()});
+  box.addEventListener('pointermove',e=>{if(drag<0)return;const r=$('#cropImg').getBoundingClientRect();
+    Q[drag]=[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];drawQuad()});
+  const up=()=>{drag=-1};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+}
+function openCrop(blob){Q=DEF.map(p=>[...p]);$('#cropImg').src=URL.createObjectURL(blob);drawQuad();$('#cropModal').hidden=false;$('#scanMsg').textContent='Tip: leg de kaart op een donkere ondergrond en fotografeer recht van boven.'}
+function solveH(src,dst){
+  const A=[],b=[];
+  for(let i=0;i<4;i++){const [x,y]=dst[i],[u,v]=src[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+  for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;
+    [A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
+    for(let r=0;r<8;r++)if(r!==c){const f=A[r][c]/A[c][c];for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
+  return b.map((v,i)=>v/A[i][i]);
+}
+async function warp(){
+  const img=$('#cropImg');await img.decode();
+  const sw=img.naturalWidth,sh=img.naturalHeight,W=630,H=880;
+  const sc=document.createElement('canvas');sc.width=sw;sc.height=sh;const sx=sc.getContext('2d');sx.drawImage(img,0,0);
+  const sd=sx.getImageData(0,0,sw,sh).data;
+  const h=solveH(Q.map(([x,y])=>[x*sw,y*sh]),[[0,0],[W,0],[W,H],[0,H]]);
+  const out=new ImageData(W,H),o=out.data;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const X=x+.5,Y=y+.5,d=h[6]*X+h[7]*Y+1;
+    let u=(h[0]*X+h[1]*Y+h[2])/d-.5,v=(h[3]*X+h[4]*Y+h[5])/d-.5;
+    u=Math.max(0,Math.min(sw-1.001,u));v=Math.max(0,Math.min(sh-1.001,v));
+    const x0=u|0,y0=v|0,fx=u-x0,fy=v-y0,i0=(y0*sw+x0)*4,i2=i0+sw*4,j=(y*W+x)*4;
+    for(let c=0;c<3;c++)o[j+c]=(sd[i0+c]*(1-fx)+sd[i0+4+c]*fx)*(1-fy)+(sd[i2+c]*(1-fx)+sd[i2+4+c]*fx)*fy;
+    o[j+3]=255}
+  const oc=document.createElement('canvas');oc.width=W;oc.height=H;oc.getContext('2d').putImageData(out,0,0);
+  return await new Promise(r=>oc.toBlob(r,'image/jpeg',.88));
+}
+$('#cropOk').addEventListener('click',async()=>{
+  const b=$('#cropOk');b.disabled=true;
+  try{S.blob=await warp();setPrev(URL.createObjectURL(S.blob));$('#cropModal').hidden=true;$('#fixBtn').hidden=false}
+  catch(e){toast('Bijsnijden lukte niet.')}finally{b.disabled=false}
+});
+$('#cropReset').addEventListener('click',()=>{Q=DEF.map(p=>[...p]);drawQuad()});
+$('#cropCancel').addEventListener('click',()=>{$('#cropModal').hidden=true});
+$('#setForm').addEventListener('submit',saveSet);
+$('#setCancel').addEventListener('click',()=>$('#setModal').hidden=true);
+$('#blist').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-bdel]');if(!b)return;const id=b.dataset.bdel;
+  if(S.cards.some(c=>c.binder===id)){toast('Maak de binder eerst leeg.');return}
+  try{const x=S.binders.find(y=>y.id===id);const {error}=await sb.from('binders').delete().eq('id',id);if(error)throw error;
+    S.binders=S.binders.filter(y=>y.id!==id);if(S.binder===id)S.binder=binders()[0].id;openSet();render();toast('Binder “'+(x?.name||'')+'” verwijderd.')}
+  catch(err){toast('Verwijderen lukte niet: '+errMsg(err))}
+});
+$('#binForm').addEventListener('submit',saveBin);
+$('#binCancel').addEventListener('click',()=>$('#binModal').hidden=true);
+for(const m of document.querySelectorAll('.modal'))m.addEventListener('click',e=>{if(e.target===m){m.hidden=true;if(m.id==='cardModal')closeCard()}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!$('#cropModal').hidden){$('#cropModal').hidden=true;return}for(const m of document.querySelectorAll('.modal'))m.hidden=true;S.edit=null;return}
+  if([...document.querySelectorAll('.modal')].some(m=>!m.hidden)||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName))return;
+  if(S.view!=='binder'||S.q.trim())return;
+  if(e.key==='ArrowLeft'){const b=$('#prevP');if(b&&!b.disabled){S.page--;renderMain()}}
+  if(e.key==='ArrowRight'){const b=$('#nextP');if(b&&!b.disabled){S.page++;renderMain()}}
+});
+let lastPer=per();
+addEventListener('resize',()=>{const n=per();if(n!==lastPer){const fp=S.page*lastPer;lastPer=n;S.page=Math.floor(fp/n);renderMain()}});
+
+/* --- data laden & live bijwerken --- */
+function upsertLocal(c){const i=S.cards.findIndex(x=>x.id===c.id);if(i>=0)S.cards[i]=c;else S.cards.push(c)}
+async function loadAll(){
+  const [b,c]=await Promise.all([sb.from('binders').select('*'),sb.from('cards').select('*')]);
+  if(b.error)throw b.error;if(c.error)throw c.error;
+  S.binders=b.data||[];S.cards=(c.data||[]).map(fromRow);S.ready=true;render();signPhotos();
+}
+let channel=null;
+function subscribe(){
+  if(channel)return;
+  channel=sb.channel('binder-live')
+    .on('postgres_changes',{event:'*',schema:'public',table:'cards'},p=>{
+      if(p.eventType==='DELETE'){S.cards=S.cards.filter(x=>x.id!==p.old?.id)}else if(p.new){upsertLocal(fromRow(p.new))}
+      render();signPhotos();})
+    .on('postgres_changes',{event:'*',schema:'public',table:'binders'},p=>{
+      if(p.eventType==='DELETE'){S.binders=S.binders.filter(x=>x.id!==p.old?.id)}else if(p.new){const i=S.binders.findIndex(x=>x.id===p.new.id);if(i>=0)S.binders[i]=p.new;else S.binders.push(p.new)}
+      render();})
+    .subscribe();
+}
+async function start(session){
+  S.user=session.user;$('#auth').hidden=true;
+  if(S.started)return;S.started=true;
+  notice('');
+  try{
+    const m=await sb.from('members').select('email').limit(1);
+    if(m.error||!m.data?.length){S.started=false;showAuth('Dit account heeft geen toegang tot de binder.');await sb.auth.signOut();return}
+    await loadAll();subscribe();
+  }catch(err){S.started=false;notice('De binder kon niet laden: '+errMsg(err))}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.started)loadAll().catch(()=>{})});
+
+/* --- inloggen --- */
+let mode='login';
+function setMode(m,msg){
+  mode=m;$('#authMsg').textContent=msg||'';
+  $('#aPassWrap').hidden=m==='forgot';
+  $('#aEmailWrap').hidden=m==='newpass';
+  $('#aTitle').textContent={login:'Inloggen',signup:'Account aanmaken',forgot:'Wachtwoord vergeten',newpass:'Nieuw wachtwoord'}[m];
+  $('#aGo').textContent={login:'Inloggen',signup:'Account aanmaken',forgot:'Stuur herstelmail',newpass:'Wachtwoord opslaan'}[m];
+  $('#aPass').autocomplete=m==='login'?'current-password':'new-password';
+  $('#aSwitch').textContent=m==='login'?'Nog geen account? Maak er een aan':'Terug naar inloggen';
+  $('#aForgot').hidden=m!=='login';
+}
+function showAuth(msg){S.started=false;S.ready=false;$('#auth').hidden=false;setMode('login',msg)}
+$('#aSwitch').addEventListener('click',()=>setMode(mode==='login'?'signup':'login'));
+$('#aForgot').addEventListener('click',()=>setMode('forgot'));
+$('#authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('#aEmail').value.trim().toLowerCase(),pass=$('#aPass').value,go=$('#aGo');
+  if(mode!=='newpass'&&!email){$('#aEmail').focus();return}
+  if(mode!=='newpass'&&!ALLOWED.includes(email)){$('#authMsg').textContent='Dit e-mailadres heeft geen toegang tot deze binder.';return}
+  if((mode==='signup'||mode==='newpass')&&pass.length<8){$('#authMsg').textContent='Kies een wachtwoord van minstens 8 tekens.';return}
+  go.disabled=true;$('#authMsg').textContent='';
+  const back=location.origin+location.pathname;
+  try{
+    if(mode==='login'){const {error}=await sb.auth.signInWithPassword({email,password:pass});if(error)throw error}
+    else if(mode==='signup'){const {data,error}=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:back}});if(error)throw error;
+      if(data?.session)return;setMode('login','Bijna klaar: open de mail die je net kreeg en klik op de bevestigingslink. Daarna log je hier in.')}
+    else if(mode==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:back});if(error)throw error;
+      setMode('login','Check je mail: klik op de link om een nieuw wachtwoord te kiezen.')}
+    else if(mode==='newpass'){const {error}=await sb.auth.updateUser({password:pass});if(error)throw error;
+      toast('Je wachtwoord is aangepast.');mode='login';const {data}=await sb.auth.getSession();if(data.session)start(data.session)}
+  }catch(err){$('#authMsg').textContent=errMsg(err)}
+  finally{go.disabled=false}
+});
+sb.auth.onAuthStateChange((ev,session)=>{
+  if(ev==='PASSWORD_RECOVERY'){$('#auth').hidden=false;setMode('newpass','Kies een nieuw wachtwoord.');return}
+  if(ev==='SIGNED_OUT'){S.cards=[];S.binders=[];if(channel){sb.removeChannel(channel);channel=null}showAuth();render();return}
+  if(session&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')&&mode!=='newpass')setTimeout(()=>start(session),0);
+  if(!session&&ev==='INITIAL_SESSION')showAuth();
+});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
+</script>
+</body>
+</html>
