@@ -27,6 +27,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.chip .ok,#pinfo .ok,.ok{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#1d9bf0;color:#fff;font:700 10px/1 system-ui;font-style:normal;margin-right:4px;vertical-align:-2px}.est{opacity:.75}
 </style>
 </head>
 <body>
@@ -513,10 +514,12 @@ async function signPhotos(){
   render();
 }
 
+const verified=c=>!!c.ext&&/cardmarket|lorcast|tcgplayer|pricecharting/i.test(c.priceSrc||'');
+const okMark='<i class="ok" title="Prijs automatisch gekoppeld en nagekeken" aria-label="prijs nagekeken">✓</i>';
 function pocket(c){
   const u=photoUrl(c);
   const img=u?`<img src="${esc(u)}" alt="${esc(c.name)}" loading="lazy">`:`<span class="ph"><span class="n">${esc(c.name)}</span><span class="s">${esc([c.set,c.num].filter(Boolean).join(' · '))}</span><span class="s">${esc(c.rarity||'')}</span></span>`;
-  return `<button class="pocket" data-id="${esc(c.id)}" title="${esc(c.name)}">${img}${c.value>0?`<span class="chip">${esc(eur(c.value))}${arrow(delta(c))}</span>`:''}</button>`;
+  return `<button class="pocket" data-id="${esc(c.id)}" title="${esc(c.name)}">${img}${c.value>0?`<span class="chip">${verified(c)?okMark:''}${esc(eur(c.value))}${arrow(delta(c))}</span>`:''}</button>`;
 }
 const addPocket=(wish)=>`<button class="pocket add" data-add="${wish?1:0}"><b>+</b>${wish?'Wens':'Kaart'}</button>`;
 function filtered(list){const q=S.q.trim().toLowerCase();return list.filter(c=>!q||[c.name,c.set,c.num,c.rarity,c.note].join(' ').toLowerCase().includes(q))}
@@ -602,7 +605,7 @@ function openCard(id,wish){
   $('#fNote').value=c?.note||'';$('#fWish').checked=c?!!c.wish:!!wish;
   fillSelects(c);fillLists(themeOf(c?.binder||S.binder));setPrev(c?photoUrl(c):'');setLinks();srcState(c);
   {const d=c?delta(c):null,pi=$('#pinfo');
-   pi.innerHTML=c?.priceDate?`Prijs bijgewerkt op ${esc(nlDate(c.priceDate))}${c.priceSrc?' via '+esc(c.priceSrc):''}${d&&Math.abs(d.abs)>=0.005?` · sinds ${esc(nlDate(d.since))}: <span class="${d.abs>0?'up':'dn'}">${d.abs>0?'▲':'▼'} ${esc(eur(Math.abs(d.abs)))} (${esc(pct(d.pct))})</span>`:''}`:''}
+   pi.innerHTML=c?.priceDate?`${verified(c)?okMark+' ':'<span class="est">Niet automatisch gekoppeld · </span>'}Prijs bijgewerkt op ${esc(nlDate(c.priceDate))}${c.priceSrc?' via '+esc(c.priceSrc):''}${d&&Math.abs(d.abs)>=0.005?` · sinds ${esc(nlDate(d.since))}: <span class="${d.abs>0?'up':'dn'}">${d.abs>0?'▲':'▼'} ${esc(eur(Math.abs(d.abs)))} (${esc(pct(d.pct))})</span>`:''}`:''}
   $('#moveBox').style.visibility=c?'visible':'hidden';$('#delBtn').textContent='Verwijderen';
   $('#fixBtn').hidden=!c?.photo;
   $('#cardModal').hidden=false;
@@ -986,7 +989,6 @@ $('#reloadBtn').addEventListener('click',hardRefresh);
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
-
 </script>
 </body>
 </html>
