@@ -286,7 +286,7 @@ label textarea{height:70px;padding:8px 10px;resize:vertical}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
 .acts div{display:flex;flex-wrap:wrap;gap:10px}
 .photoBtn{margin-top:10px;width:100%}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:500;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;text-align:center;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:500;max-width:90vw}
 .toast[hidden]{display:none}
 .blist{display:grid;gap:8px;margin:8px 0 4px}
 .blist div{display:flex;flex-wrap:wrap;gap:8px}
@@ -818,19 +818,26 @@ async function identify(blob){
     const c=data?.card;
     if(!c){scanMsg('Kaart niet herkend. Zet de hoeken zelf en vul de gegevens in.');return}
     const ok=Array.isArray(c.corners)&&c.corners.length===4&&c.corners.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>typeof v==='number'&&v>=-.05&&v<=1.05));
-    if(ok&&!moved){Q=c.corners.map(([x,y])=>[Math.min(1,Math.max(0,x)),Math.min(1,Math.max(0,y))]);drawQuad()}
+    const auto=ok&&!moved;
+    if(auto){Q=c.corners.map(([x,y])=>[Math.min(1,Math.max(0,x)),Math.min(1,Math.max(0,y))]);drawQuad()}
     const put=(sel,v)=>{if(typeof v==='string'&&v.trim())$(sel).value=v.trim().slice(0,120)};
     put('#fName',c.name);put('#fSet',c.set);put('#fNum',c.num);put('#fRar',c.rarity);
     $('#cTitle').textContent=String(c.name).slice(0,120);
     let extra='';
     if(data.best){
       const b=data.best;S.pick=b;
-      $('#fSet').value=b.set||$('#fSet').value;$('#fNum').value=b.num||$('#fNum').value;if(b.rarity)$('#fRar').value=b.rarity;
+      $('#fSet').value=b.set||$('#fSet').value;$('#fNum').value=c.num||b.num||$('#fNum').value;if(b.rarity&&!c.rarity)$('#fRar').value=b.rarity;
       if(b.value!=null){$('#fVal').value=String(b.value).replace('.',',');extra=` Prijs: ${eur(b.value)}.`}
       $('#srcList').innerHTML='';
     }else if(data.candidates?.length){renderCands(data.candidates);extra=' Kies hieronder in het formulier de juiste versie voor de prijs.'}
     setLinks();srcState(S.edit?S.cards.find(x=>x.id===S.edit):null);
-    scanMsg(`Herkend: ${[c.name,(data.best?.set||c.set),(data.best?.num||c.num)].filter(Boolean).join(' · ')}.${extra} Controleer de hoeken en tik op Bijsnijden.`);
+    const herk=`Herkend: ${[c.name,(data.best?.set||c.set),(c.num||data.best?.num)].filter(Boolean).join(' · ')}.${extra}`;
+    if(auto){
+      try{S.blob=await warp();if(id!==scanId)return;setPrev(URL.createObjectURL(S.blob));$('#cropModal').hidden=true;$('#fixBtn').hidden=false;scanId++;
+        toast(herk+' Foto automatisch bijgesneden.');return}
+      catch(e){/* dan met de hand */}
+    }
+    scanMsg(herk+' Controleer de hoeken en tik op Bijsnijden.');
   }catch(err){if(id!==scanId)return;scanMsg((err?.message||'Herkennen lukte niet.')+' Zet de hoeken zelf en vul de gegevens in.')}
 }
 function solveH(src,dst){
