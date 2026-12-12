@@ -228,6 +228,7 @@ button{cursor:pointer}
       <button id="vWish" aria-pressed="false">Wensenlijst</button>
     </div>
     <button class="btn main" id="addBtn">+ Kaart toevoegen</button>
+    <button class="btn icon" id="reloadBtn" aria-label="Vernieuwen" title="Vernieuwen">↻</button>
     <button class="btn icon" id="setBtn" aria-label="Instellingen" title="Instellingen">⚙</button>
   </div>
   <div class="notice" id="notice"></div>
@@ -427,6 +428,12 @@ label textarea{height:70px;padding:8px 10px;resize:vertical}
 </div>
 <button class="fab" id="fab" aria-label="Kaart scannen" title="Kaart scannen">📷</button>
 <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
+<style>
+.ptr{position:fixed;left:50%;top:calc(-44px + env(safe-area-inset-top));z-index:35;width:40px;height:40px;margin-top:0;border-radius:50%;background:var(--page);color:var(--ink);display:grid;place-items:center;font-size:22px;box-shadow:0 6px 18px rgb(0 0 0/.3);transform:translate(-50%,0);opacity:0;transition:opacity .15s;pointer-events:none}
+.ptr.on{opacity:1}.ptr.ready{color:var(--red)}
+.ptr.go{transform:translate(-50%,70px)!important}.ptr.go span{display:block;animation:spin .8s linear infinite}
+</style>
+<div class="ptr" id="ptr" aria-hidden="true"><span>↻</span></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="supabase.js"></script>
@@ -948,6 +955,22 @@ sb.auth.onAuthStateChange((ev,session)=>{
   if(session&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')&&mode!=='newpass')setTimeout(()=>start(session),0);
   if(!session&&ev==='INITIAL_SESSION')showAuth();
 });
+
+/* --- vernieuwen: knop en naar beneden trekken --- */
+function hardRefresh(){
+  const p=$('#ptr');p.classList.add('on','go');p.style.transform='';
+  Promise.resolve(navigator.serviceWorker?.getRegistration?.()).then(r=>r?.update?.()).catch(()=>{}).finally(()=>setTimeout(()=>location.reload(),250));
+}
+$('#reloadBtn').addEventListener('click',hardRefresh);
+{
+  let y0=null,dy=0;const p=$('#ptr'),max=90;
+  const modalOpen=()=>[...document.querySelectorAll('.modal,.auth')].some(m=>!m.hidden);
+  addEventListener('touchstart',e=>{if(scrollY<=0&&!modalOpen()){y0=e.touches[0].clientY;dy=0}else y0=null},{passive:true});
+  addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0){p.classList.remove('on');return}
+    const d=Math.min(max,dy*.5);p.classList.add('on');p.classList.toggle('ready',d>=max*.75);p.style.transform=`translate(-50%,${d}px) rotate(${d*4}deg)`},{passive:true});
+  addEventListener('touchend',()=>{if(y0==null)return;const d=Math.min(max,dy*.5);y0=null;
+    if(d>=max*.75)hardRefresh();else{p.classList.remove('on','ready');p.style.transform=''}},{passive:true});
+}
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
