@@ -323,6 +323,7 @@ label textarea{height:70px;padding:8px 10px;resize:vertical}
         <label id="fValLbl">Waarde (€)<input id="fVal" inputmode="decimal" placeholder="0,00"></label>
         <p class="pinfo" id="pinfo"></p>
         <div class="w psrc" id="psrc"><div class="psrcTop"><button type="button" class="btn" id="srcBtn">🔎 Koppel prijsbron</button><span id="srcInfo"></span></div><div class="srcList" id="srcList"></div></div>
+        <label class="check w" id="revWrap" hidden><input type="checkbox" id="fRev"> Reverse holo (de glanzende laag zit rond de afbeelding, niet erop)</label>
         <label class="w">Binder<select id="fBinder"></select></label>
         <label class="w">Notitie<textarea id="fNote" placeholder="bv. getrokken uit ETB, PSA 10 kandidaat"></textarea></label>
         <label class="check w"><input type="checkbox" id="fWish"> Op de wensenlijst (we hebben hem nog niet)</label>
@@ -617,6 +618,7 @@ function srcState(c){
   if(t==='voetbal'){box.hidden=false;$('#srcBtn').hidden=true;$('#srcInfo').textContent='Voor voetbalkaarten bestaat geen gratis automatische prijsbron. Vul de waarde zelf in (kijk via de eBay-link naar recente verkopen): elke aanpassing wordt bewaard, zodat je ook hier de stijging of daling per week ziet.';return}
   box.hidden=false;$('#srcBtn').hidden=false;
   const ext=S.pick?.ext||c?.ext;
+  $('#revWrap').hidden=!(ext&&ext.startsWith('tcgdex:'));$('#fRev').checked=!!(c?.ext||'').endsWith('#reverse');
   if(t==='disney'&&!ext&&/weiss|schwarz|topps|chrome|panini|upper deck/i.test($('#fSet').value)){$('#srcBtn').hidden=true;$('#srcInfo').textContent='Automatische prijzen werken bij Disney alleen voor Disney Lorcana. Voor deze kaart vul je de waarde zelf in (zie de links hierboven): elke aanpassing wordt bewaard, zodat je ook hier de weekverandering ziet.';return}
   $('#srcInfo').textContent=ext?(S.pick?`Gekoppeld: ${S.pick.set} · ${S.pick.num}. De prijs wordt elke ochtend bijgewerkt.`:'Gekoppeld aan de prijsbron: de prijs wordt elke ochtend bijgewerkt.'):'Nog niet gekoppeld: koppel de kaart om de prijs elke ochtend automatisch bij te werken.';
   $('#srcBtn').textContent=ext?'🔎 Andere versie kiezen':'🔎 Koppel prijsbron';
@@ -687,13 +689,16 @@ async function saveCard(e){
     if(S.pick){
       c.ext=S.pick.ext;
       if(S.pick.value!=null&&(!isFinite(val)||val===0||Math.abs(val-S.pick.value)<0.005)){
-        c.value=S.pick.value;c.priceDate=today();c.priceSrc=S.pick.ext.startsWith('lorcast:')?'TCGplayer via Lorcast':'Cardmarket (trend)';
+        c.value=S.pick.value;c.priceDate=today();c.priceSrc=S.pick.ext.startsWith('lorcast:')?'TCGplayer via Lorcast':'Cardmarket';
         c.priceHistory=[...(c.priceHistory||[]).filter(x=>x.d!==today()),{d:today(),v:S.pick.value}];
       }
     }
+    let revChanged=false;
+    if(c.ext&&c.ext.startsWith('tcgdex:')){const base=c.ext.split('#')[0],want=$('#fRev').checked?base+'#reverse':base;if(want!==c.ext||(old&&old.ext!==want&&S.pick)){revChanged=want!==(old?.ext||'');c.ext=want}}
     btn.textContent='Opslaan…';
     const {error}=await sb.from('cards').upsert(toRow(c));
     if(error)throw error;
+    if(revChanged)sb.functions.invoke('prices',{body:{action:'one',id:c.id}}).then(()=>loadAll()).catch(()=>{});
     upsertLocal(c);
     if(photo&&!photo.startsWith('seed:')&&S.blob){S.urls[photo]=URL.createObjectURL(S.blob)}
     closeCard();render();toast(old?'Kaart bijgewerkt.':'Kaart toegevoegd.');
