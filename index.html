@@ -33,7 +33,7 @@ button{cursor:pointer}
 .needback{position:absolute;top:6px;left:6px;right:6px;z-index:2;background:#f59e0b;color:#111;font-size:11px;font-weight:700;border-radius:7px;padding:3px 6px;text-align:center;line-height:1.2}.needb{color:#b45309;font-weight:600}#backBtn.main{background:#f59e0b;color:#111}
 .filters{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none;align-items:center}.filters::-webkit-scrollbar{display:none}.filters button{flex:none;border:1px solid var(--line);background:var(--page);border-radius:99px;padding:6px 11px;font-weight:600;font-size:13px;display:flex;align-items:center;gap:4px;white-space:nowrap}.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.filters small{opacity:.6}.filters select{flex:none;border:1px solid var(--line);background:var(--page);border-radius:99px;padding:6px 10px;font-size:13px;max-width:180px}
 .chip.rp{font-size:10.5px;white-space:nowrap}.chip.none{opacity:.7}
-.sale{position:absolute;top:6px;left:6px;right:6px;z-index:2;background:#16a34a;color:#fff;font-size:11px;font-weight:700;border-radius:7px;padding:3px 6px;text-align:center}.sale.sold{background:#6b7280}.sellBtn{background:#16a34a;color:#fff}.plat{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.plat>div{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.plat .btn{text-decoration:none}.mut{color:var(--mut);font-size:14px}#saleModal{z-index:60}.plat a.btn{color:inherit;display:inline-flex;align-items:center;justify-content:center}#slText{min-height:150px}
+.sale{position:absolute;top:6px;left:6px;right:6px;z-index:2;background:#16a34a;color:#fff;font-size:11px;font-weight:700;border-radius:7px;padding:3px 6px;text-align:center}.sale.sold{background:#6b7280}.sale.wait{background:#d97706}.plat select{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 8px;background:var(--bg);font-size:15px;max-width:100%}.sellBtn{background:#16a34a;color:#fff}.plat{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.plat>div{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.plat .btn{text-decoration:none}.mut{color:var(--mut);font-size:14px}#saleModal{z-index:60}.plat a.btn{color:inherit;display:inline-flex;align-items:center;justify-content:center}#slText{min-height:150px}
 </style>
 </head>
 <body>
@@ -508,8 +508,8 @@ const errMsg=e=>{const m=String(e?.message||e||'');
   return m||'Er ging iets mis.'};
 
 /* --- rijen <-> kaarten --- */
-const fromRow=r=>({id:r.id,binder:r.binder||'main',name:r.name,set:r.set||'',num:r.num||'',rarity:r.rarity||'',cond:r.cond||'Near Mint',value:Number(r.value)||0,note:r.note||'',wish:!!r.wish,photo:r.photo||'',pos:Number(r.pos)||0,added:Number(r.added)||0,priceDate:r.price_date||'',priceSrc:r.price_src||'',priceHistory:Array.isArray(r.price_history)?r.price_history:[],ext:r.ext_id||'',checked:!!r.checked,checkedNote:r.checked_note||'',photoBack:r.photo_back||'',needsBack:!!r.needs_back,saleStatus:r.sale_status||'',salePrice:r.sale_price==null?null:+r.sale_price,salePlatforms:r.sale_platforms||[],ebayListing:r.ebay_listing_id||'',ebayOffer:r.ebay_offer_id||''});
-const toRow=c=>({id:c.id,binder:c.binder,name:c.name,set:c.set,num:c.num,rarity:c.rarity,cond:c.cond,value:c.value,note:c.note,wish:c.wish,photo:c.photo,pos:c.pos,added:c.added,price_date:c.priceDate||null,price_src:c.priceSrc||null,price_history:c.priceHistory||[],ext_id:c.ext||null,checked:!!c.checked,checked_note:c.checkedNote||null,photo_back:c.photoBack||null,needs_back:!!c.needsBack,sale_status:c.saleStatus||null,sale_price:c.salePrice??null,sale_platforms:c.salePlatforms||[],updated_at:new Date().toISOString()});
+const fromRow=r=>({id:r.id,binder:r.binder||'main',name:r.name,set:r.set||'',num:r.num||'',rarity:r.rarity||'',cond:r.cond||'Near Mint',value:Number(r.value)||0,note:r.note||'',wish:!!r.wish,photo:r.photo||'',pos:Number(r.pos)||0,added:Number(r.added)||0,priceDate:r.price_date||'',priceSrc:r.price_src||'',priceHistory:Array.isArray(r.price_history)?r.price_history:[],ext:r.ext_id||'',checked:!!r.checked,checkedNote:r.checked_note||'',photoBack:r.photo_back||'',needsBack:!!r.needs_back,saleStatus:r.sale_status||'',salePrice:r.sale_price==null?null:+r.sale_price,salePlatforms:r.sale_platforms||[],ebayListing:r.ebay_listing_id||'',ebayOffer:r.ebay_offer_id||'',saleQueue:r.sale_queue||[],saleLinks:r.sale_links||{},saleLog:r.sale_log||''});
+const toRow=c=>({id:c.id,binder:c.binder,name:c.name,set:c.set,num:c.num,rarity:c.rarity,cond:c.cond,value:c.value,note:c.note,wish:c.wish,photo:c.photo,pos:c.pos,added:c.added,price_date:c.priceDate||null,price_src:c.priceSrc||null,price_history:c.priceHistory||[],ext_id:c.ext||null,checked:!!c.checked,checked_note:c.checkedNote||null,photo_back:c.photoBack||null,needs_back:!!c.needsBack,sale_status:c.saleStatus||null,sale_price:c.salePrice??null,sale_platforms:c.salePlatforms||[],sale_queue:c.saleQueue||[],updated_at:new Date().toISOString()});
 
 /* --- prijzen & weekverschil --- */
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -544,7 +544,7 @@ const verified=c=>!!c.checked||autoPrice(c);
 function pocket(c){
   const u=photoUrl(c);
   const img=u?`<img src="${esc(u)}" alt="${esc(c.name)}" loading="lazy">`:`<span class="ph"><span class="n">${esc(c.name)}</span><span class="s">${esc([c.set,c.num].filter(Boolean).join(' · '))}</span><span class="s">${esc(c.rarity||'')}</span></span>`;
-  return `<button class="pocket" data-id="${esc(c.id)}" title="${esc(c.name)}">${img}${c.saleStatus==='verkocht'?'<span class="sale sold">Verkocht</span>':c.saleStatus==='te koop'?`<span class="sale">Te koop${c.salePrice?' · '+esc(eur(c.salePrice)):''}</span>`:c.needsBack&&!verified(c)?'<span class="needback">📷 Scan achterkant</span>':''}${c.wish?`<span class="chip rp${c.value>0?'':' none'}">${c.value>0?(verified(c)?okMark:'')+'Richtprijs '+esc(eur(c.value)):'Richtprijs ?'}</span>`:c.value>0?`<span class="chip">${verified(c)?okMark:''}${esc(eur(c.value))}${arrow(delta(c))}</span>`:''}</button>`;
+  return `<button class="pocket" data-id="${esc(c.id)}" title="${esc(c.name)}">${img}${c.saleStatus==='verkocht'?'<span class="sale sold">Verkocht</span>':c.saleStatus==='te koop'?`<span class="sale${(c.salePlatforms||[]).length?'':' wait'}">${(c.salePlatforms||[]).length?'Te koop':'⏳ Wordt online gezet'}${c.salePrice?' · '+esc(eur(c.salePrice)):''}</span>`:c.needsBack&&!verified(c)?'<span class="needback">📷 Scan achterkant</span>':''}${c.wish?`<span class="chip rp${c.value>0?'':' none'}">${c.value>0?(verified(c)?okMark:'')+'Richtprijs '+esc(eur(c.value)):'Richtprijs ?'}</span>`:c.value>0?`<span class="chip">${verified(c)?okMark:''}${esc(eur(c.value))}${arrow(delta(c))}</span>`:''}</button>`;
 }
 const addPocket=(wish)=>`<button class="pocket add" data-add="${wish?1:0}"><b>+</b>${wish?'Wens':'Kaart'}</button>`;
 function filtered(list){const q=S.q.trim().toLowerCase();return list.filter(c=>(!q||[c.name,c.set,c.num,c.rarity,c.note].join(' ').toLowerCase().includes(q))
@@ -1082,7 +1082,7 @@ const PLAT={
 };
 let SL=null;
 function openSale(){
-  const c=S.cards.find(x=>x.id===S.edit);if(!c)return;SL={id:c.id,plats:new Set(c.salePlatforms||[])};
+  const c=S.cards.find(x=>x.id===S.edit);if(!c)return;SL={id:c.id,st:Object.fromEntries(Object.keys(PLAT).map(k=>[k,(c.salePlatforms||[]).includes(k)?'online':(c.saleQueue||[]).includes(k)?'queue':'']))};
   const {title,body}=saleText(c);
   $('#slTitle').textContent='Verkopen: '+c.name;
   {const v=c.salePrice??(c.value>0?Math.ceil(c.value*1.1*2)/2:null);$('#slPrice').value=v?v.toFixed(2).replace('.',','):''}
@@ -1094,10 +1094,11 @@ function openSale(){
 function renderSalePlats(c){
   const st=EB.st;const listed=!!c.ebayListing;
   let h='';
-  for(const [k,p] of Object.entries(PLAT)){if(p.ok&&!p.ok(c))continue;
-    h+=`<div class="plat"><b>${p.n}</b><label class="check"><input type="checkbox" data-pl="${k}" ${SL.plats.has(k)?'checked':''}> staat erop</label><div><a class="btn" href="${esc(p.url(c))}" target="_blank" rel="noopener">Open ${p.n}</a></div></div>`}
+  for(const [k,p] of Object.entries(PLAT)){if(p.ok&&!p.ok(c))continue;const v=SL.st[k]||'',link=c.saleLinks?.[k];
+    h+=`<div class="plat"><b>${p.n}</b><select data-pl="${k}" aria-label="${p.n}"><option value="">Niet</option><option value="queue" ${v==='queue'?'selected':''}>⏳ Claude zet online (7u30)</option><option value="online" ${v==='online'?'selected':''}>✓ Staat erop</option></select><div>${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Bekijk advertentie</a>`:''}<a class="btn" href="${esc(p.url(c))}" target="_blank" rel="noopener">Open ${p.n}</a></div></div>`}
+  if(c.saleLog)h+=`<p class="mut">Laatste verkoopronde: ${esc(c.saleLog)}</p>`;
   $('#slPlats').innerHTML=h;
-    $('#slPlats').querySelectorAll('[data-pl]').forEach(i=>i.addEventListener('change',()=>{i.checked?SL.plats.add(i.dataset.pl):SL.plats.delete(i.dataset.pl)}));
+    $('#slPlats').querySelectorAll('[data-pl]').forEach(i=>i.addEventListener('change',()=>{SL.st[i.dataset.pl]=i.value}));
 }
 const slPrice=()=>{const v=parseFloat($('#slPrice').value.replace(/\s/g,'').replace(',','.'));return isFinite(v)&&v>0?Math.round(v*100)/100:null};
 async function ebayOn(){
@@ -1120,13 +1121,15 @@ async function ebayOff(){
 async function saveSale(status){
   const c=S.cards.find(x=>x.id===SL.id);if(!c)return;
   const price=slPrice();
-  if(status==='verkocht'&&c.ebayListing){try{await sb.functions.invoke('ebay',{body:{action:'withdraw',id:c.id}})}catch(e){}}
-  const plats=[...SL.plats].filter(p=>status==='verkocht'?false:true);
-  const st=status||(plats.length?'te koop':null);
-  const {error}=await sb.from('cards').update({sale_status:st,sale_price:price,sale_platforms:status==='verkocht'?(c.salePlatforms||[]):plats,updated_at:new Date().toISOString()}).eq('id',c.id);
+  const online=Object.keys(SL.st).filter(k=>SL.st[k]==='online'),queue=Object.keys(SL.st).filter(k=>SL.st[k]==='queue');
+  if(!status&&queue.length&&!price){toast('Vul een verkoopprijs in, dan weet Claude voor hoeveel hij de kaart online zet.');return}
+  if(!status&&queue.length&&!c.photo){toast('Scan eerst de kaart: zonder foto kan Claude geen advertentie maken.');return}
+  const st=status||(online.length||queue.length?'te koop':null);
+  const upd=status==='verkocht'?{sale_status:'verkocht',sale_price:price,sale_queue:[]}:{sale_status:st,sale_price:price,sale_platforms:online,sale_queue:queue};
+  const {error}=await sb.from('cards').update({...upd,updated_at:new Date().toISOString()}).eq('id',c.id);
   if(error){toast(errMsg(error));return}
   await loadAll();$('#saleModal').hidden=true;closeCard();render();
-  toast(st==='verkocht'?'Gemarkeerd als verkocht. Hij telt niet meer mee in de waarde.':st==='te koop'?'Bewaard: te koop.':'Niet meer te koop.');
+  toast(status==='verkocht'?`Gemarkeerd als verkocht.${(c.salePlatforms||[]).length?' Haal de advertentie(s) nog offline op: '+(c.salePlatforms||[]).map(k=>PLAT[k]?.n||k).join(', ')+'.':''}`:queue.length?`Bewaard. Claude zet de kaart morgen om 7u30 online op ${queue.map(k=>PLAT[k].n).join(', ')}.`:st?'Bewaard: te koop.':'Niet meer te koop.');
 }
 async function shareSale(){
   const c=S.cards.find(x=>x.id===SL.id);const text=$('#slText').value+(slPrice()?`\n\nPrijs: ${eur(slPrice())}`:'');
@@ -1144,8 +1147,8 @@ async function ebayStatusQuiet(){try{const {data}=await sb.functions.invoke('eba
 $('#slCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#slText').value);toast('Tekst gekopieerd.')}catch(e){$('#slText').select();toast('Selecteer en kopieer de tekst.')}});
 $('#slShare').addEventListener('click',shareSale);
 $('#slSave').addEventListener('click',()=>saveSale(null));
-$('#slSold').addEventListener('click',()=>{if(confirm('Deze kaart als verkocht markeren?'+(S.cards.find(x=>x.id===SL.id)?.ebayListing?' De eBay-advertentie wordt offline gehaald.':'')))saveSale('verkocht')});
-$('#slStop').addEventListener('click',async()=>{const c=S.cards.find(x=>x.id===SL.id);if(c?.ebayListing){try{await sb.functions.invoke('ebay',{body:{action:'withdraw',id:c.id}})}catch(e){}}SL.plats.clear();saveSale(null)});
+$('#slSold').addEventListener('click',()=>{if(confirm('Deze kaart als verkocht markeren?'))saveSale('verkocht')});
+$('#slStop').addEventListener('click',()=>{for(const k in SL.st)SL.st[k]='';saveSale(null)});
 $('#slClose').addEventListener('click',()=>$('#saleModal').hidden=true);
 let checking=false;
 async function runCheck(){
