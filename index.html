@@ -357,8 +357,6 @@ label textarea{height:70px;padding:8px 10px;resize:vertical}
     <h2>Instellingen</h2>
     <p style="margin:0 0 6px;color:var(--mut)">Aangemeld als <b id="acct"></b></p>
     <div class="acctRow"><button type="button" class="btn" id="refreshBtn">Prijzen nu bijwerken</button><button type="button" class="btn" id="logoutBtn">Uitloggen</button></div>
-    <p style="margin:16px 0 6px;font-weight:600">eBay</p>
-    <div id="ebayBox"></div>
     <p style="margin:16px 0 0;font-weight:600">Binders</p>
     <div class="blist" id="blist"></div>
     <div class="acts"><span></span><div><button type="button" class="btn" id="setCancel">Annuleren</button><button type="submit" class="btn main">Opslaan</button></div></div>
@@ -775,7 +773,6 @@ function openSet(){
   $('#acct').textContent=S.user?.email||'';
   $('#blist').innerHTML=binders().map(x=>{const cnt=S.cards.filter(c=>c.binder===x.id).length;return `<div><input data-bn="${esc(x.id)}" value="${esc(x.name)}" aria-label="Naam binder"><select data-bt="${esc(x.id)}" aria-label="Thema">${themeOpts(THEMES[x.theme]?x.theme:'pokemon')}</select>${binders().length>1?`<button type="button" class="btn" data-bdel="${esc(x.id)}" ${cnt?'disabled title="Maak de binder eerst leeg"':''}>Verwijder</button>`:''}</div>`}).join('');
   $('#setModal').hidden=false;
-  ebayStatus();
 }
 async function saveSet(e){
   e.preventDefault();
@@ -1079,6 +1076,7 @@ function saleText(c){
 }
 const PLAT={
   vinted:{n:'Vinted',url:()=>'https://www.vinted.be/items/new'},
+  ebay:{n:'eBay',url:()=>'https://www.ebay.be/sl/sell'},
   '2dehands':{n:'2dehands',url:()=>'https://www.2dehands.be/plaats'},
   cardmarket:{n:'Cardmarket',ok:c=>{const t=themeOf(c.binder);return t==='pokemon'||/lorcana/i.test(c.set)},url:c=>`https://www.cardmarket.com/nl/${/lorcana/i.test(c.set)?'Lorcana':'Pokemon'}/Products/Search?searchString=${encodeURIComponent(c.name)}`}
 };
@@ -1095,13 +1093,11 @@ function openSale(){
 }
 function renderSalePlats(c){
   const st=EB.st;const listed=!!c.ebayListing;
-  let h=`<div class="plat"><b>eBay</b><span class="mut">${listed?'Staat online ✓':st&&!st.configured?'Nog niet ingesteld':st&&!st.connected?'Nog niet gekoppeld (⚙ Instellingen)':'Automatisch online zetten'}</span><div>`+
-    (listed?`<a class="btn" href="https://www.ebay.be/itm/${esc(c.ebayListing)}" target="_blank" rel="noopener">Bekijk</a><button type="button" class="btn" id="ebOff">Haal offline</button>`:`<button type="button" class="btn main" id="ebOn">Zet op eBay</button>`)+`</div></div>`;
+  let h='';
   for(const [k,p] of Object.entries(PLAT)){if(p.ok&&!p.ok(c))continue;
     h+=`<div class="plat"><b>${p.n}</b><label class="check"><input type="checkbox" data-pl="${k}" ${SL.plats.has(k)?'checked':''}> staat erop</label><div><a class="btn" href="${esc(p.url(c))}" target="_blank" rel="noopener">Open ${p.n}</a></div></div>`}
   $('#slPlats').innerHTML=h;
-  $('#ebOn')?.addEventListener('click',ebayOn);$('#ebOff')?.addEventListener('click',ebayOff);
-  $('#slPlats').querySelectorAll('[data-pl]').forEach(i=>i.addEventListener('change',()=>{i.checked?SL.plats.add(i.dataset.pl):SL.plats.delete(i.dataset.pl)}));
+    $('#slPlats').querySelectorAll('[data-pl]').forEach(i=>i.addEventListener('change',()=>{i.checked?SL.plats.add(i.dataset.pl):SL.plats.delete(i.dataset.pl)}));
 }
 const slPrice=()=>{const v=parseFloat($('#slPrice').value.replace(/\s/g,'').replace(',','.'));return isFinite(v)&&v>0?Math.round(v*100)/100:null};
 async function ebayOn(){
@@ -1143,7 +1139,7 @@ async function shareSale(){
     await navigator.clipboard.writeText(text);toast('Tekst gekopieerd. Delen van foto\'s kan op dit toestel niet.');
   }catch(e){if(e?.name!=='AbortError')toast('Delen lukte niet.')}
 }
-$('#sellBtn').addEventListener('click',()=>{openSale();if(!EB.st)ebayStatusQuiet()});
+$('#sellBtn').addEventListener('click',openSale);
 async function ebayStatusQuiet(){try{const {data}=await sb.functions.invoke('ebay',{body:{action:'status'}});EB.st=data;const c=S.cards.find(x=>x.id===SL?.id);if(c&&!$('#saleModal').hidden)renderSalePlats(c)}catch(e){}}
 $('#slCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#slText').value);toast('Tekst gekopieerd.')}catch(e){$('#slText').select();toast('Selecteer en kopieer de tekst.')}});
 $('#slShare').addEventListener('click',shareSale);
