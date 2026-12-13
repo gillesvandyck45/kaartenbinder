@@ -1095,7 +1095,7 @@ function renderSalePlats(c){
   const st=EB.st;const listed=!!c.ebayListing;
   let h='';
   for(const [k,p] of Object.entries(PLAT)){if(p.ok&&!p.ok(c))continue;const v=SL.st[k]||'',link=c.saleLinks?.[k];
-    h+=`<div class="plat"><b>${p.n}</b><select data-pl="${k}" aria-label="${p.n}"><option value="">Niet</option><option value="queue" ${v==='queue'?'selected':''}>⏳ Claude zet online (7u30)</option><option value="online" ${v==='online'?'selected':''}>✓ Staat erop</option></select><div>${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Bekijk advertentie</a>`:''}<a class="btn" href="${esc(p.url(c))}" target="_blank" rel="noopener">Open ${p.n}</a></div></div>`}
+    h+=`<div class="plat"><b>${p.n}</b><select data-pl="${k}" aria-label="${p.n}"><option value="">Niet</option><option value="queue" ${v==='queue'?'selected':''}>⏳ Claude zet online (± 7u)</option><option value="online" ${v==='online'?'selected':''}>✓ Staat erop</option></select><div>${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Bekijk advertentie</a>`:''}<a class="btn" href="${esc(p.url(c))}" target="_blank" rel="noopener">Open ${p.n}</a></div></div>`}
   if(c.saleLog)h+=`<p class="mut">Laatste verkoopronde: ${esc(c.saleLog)}</p>`;
   $('#slPlats').innerHTML=h;
     $('#slPlats').querySelectorAll('[data-pl]').forEach(i=>i.addEventListener('change',()=>{SL.st[i.dataset.pl]=i.value}));
@@ -1129,7 +1129,7 @@ async function saveSale(status){
   const {error}=await sb.from('cards').update({...upd,updated_at:new Date().toISOString()}).eq('id',c.id);
   if(error){toast(errMsg(error));return}
   await loadAll();$('#saleModal').hidden=true;closeCard();render();
-  toast(status==='verkocht'?`Gemarkeerd als verkocht.${(c.salePlatforms||[]).length?' Haal de advertentie(s) nog offline op: '+(c.salePlatforms||[]).map(k=>PLAT[k]?.n||k).join(', ')+'.':''}`:queue.length?`Bewaard. Claude zet de kaart morgen om 7u30 online op ${queue.map(k=>PLAT[k].n).join(', ')}.`:st?'Bewaard: te koop.':'Niet meer te koop.');
+  toast(status==='verkocht'?`Gemarkeerd als verkocht.${(c.salePlatforms||[]).length?' Haal de advertentie(s) nog offline op: '+(c.salePlatforms||[]).map(k=>PLAT[k]?.n||k).join(', ')+'.':''}`:queue.length?`Bewaard. Claude zet de kaart morgenochtend rond 7u online op ${queue.map(k=>PLAT[k].n).join(', ')}.`:st?'Bewaard: te koop.':'Niet meer te koop.');
 }
 async function shareSale(){
   const c=S.cards.find(x=>x.id===SL.id);const text=$('#slText').value+(slPrice()?`\n\nPrijs: ${eur(slPrice())}`:'');
