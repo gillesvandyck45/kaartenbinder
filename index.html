@@ -1078,7 +1078,6 @@ const PLAT={
   vinted:{n:'Vinted',url:()=>'https://www.vinted.be/items/new'},
   ebay:{n:'eBay',url:()=>'https://www.ebay.be/sl/sell'},
   '2dehands':{n:'2dehands',url:()=>'https://www.2dehands.be/plaats'},
-  cardmarket:{n:'Cardmarket',ok:c=>{const t=themeOf(c.binder);return t==='pokemon'||/lorcana/i.test(c.set)},url:c=>`https://www.cardmarket.com/nl/${/lorcana/i.test(c.set)?'Lorcana':'Pokemon'}/Products/Search?searchString=${encodeURIComponent(c.name)}`}
 };
 let SL=null;
 function openSale(){
