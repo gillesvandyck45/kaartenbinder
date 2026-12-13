@@ -32,6 +32,7 @@ button{cursor:pointer}
 @media(max-width:480px){.seg button{padding:0 6px;font-size:14px}}
 .needback{position:absolute;top:6px;left:6px;right:6px;z-index:2;background:#f59e0b;color:#111;font-size:11px;font-weight:700;border-radius:7px;padding:3px 6px;text-align:center;line-height:1.2}.needb{color:#b45309;font-weight:600}#backBtn.main{background:#f59e0b;color:#111}
 .filters{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none;align-items:center}.filters::-webkit-scrollbar{display:none}.filters button{flex:none;border:1px solid var(--line);background:var(--page);border-radius:99px;padding:6px 11px;font-weight:600;font-size:13px;display:flex;align-items:center;gap:4px;white-space:nowrap}.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.filters small{opacity:.6}.filters select{flex:none;border:1px solid var(--line);background:var(--page);border-radius:99px;padding:6px 10px;font-size:13px;max-width:180px}
+.chip.rp{font-size:10.5px;white-space:nowrap}.chip.none{opacity:.7}
 </style>
 </head>
 <body>
@@ -319,7 +320,7 @@ label textarea{height:70px;padding:8px 10px;resize:vertical}
         <label>Nummer<input id="fNum" placeholder="bv. 138/202"></label>
         <label>Zeldzaamheid<input id="fRar" list="rarList" placeholder="bv. Ultra Rare"></label>
         <label>Staat<select id="fCond"><option>Near Mint</option><option>Lightly Played</option><option>Moderately Played</option><option>Heavily Played</option><option>Beschadigd</option><option>Gegradeerd</option></select></label>
-        <label>Waarde (€)<input id="fVal" inputmode="decimal" placeholder="0,00"></label>
+        <label id="fValLbl">Waarde (€)<input id="fVal" inputmode="decimal" placeholder="0,00"></label>
         <p class="pinfo" id="pinfo"></p>
         <div class="w psrc" id="psrc"><div class="psrcTop"><button type="button" class="btn" id="srcBtn">🔎 Koppel prijsbron</button><span id="srcInfo"></span></div><div class="srcList" id="srcList"></div></div>
         <label class="w">Binder<select id="fBinder"></select></label>
@@ -528,7 +529,7 @@ const verified=c=>!!c.checked||autoPrice(c);
 function pocket(c){
   const u=photoUrl(c);
   const img=u?`<img src="${esc(u)}" alt="${esc(c.name)}" loading="lazy">`:`<span class="ph"><span class="n">${esc(c.name)}</span><span class="s">${esc([c.set,c.num].filter(Boolean).join(' · '))}</span><span class="s">${esc(c.rarity||'')}</span></span>`;
-  return `<button class="pocket" data-id="${esc(c.id)}" title="${esc(c.name)}">${img}${c.needsBack&&!verified(c)?'<span class="needback">📷 Scan achterkant</span>':''}${c.value>0?`<span class="chip">${verified(c)?okMark:''}${esc(eur(c.value))}${arrow(delta(c))}</span>`:''}</button>`;
+  return `<button class="pocket" data-id="${esc(c.id)}" title="${esc(c.name)}">${img}${c.needsBack&&!verified(c)?'<span class="needback">📷 Scan achterkant</span>':''}${c.wish?`<span class="chip rp${c.value>0?'':' none'}">${c.value>0?(verified(c)?okMark:'')+'Richtprijs '+esc(eur(c.value)):'Richtprijs ?'}</span>`:c.value>0?`<span class="chip">${verified(c)?okMark:''}${esc(eur(c.value))}${arrow(delta(c))}</span>`:''}</button>`;
 }
 const addPocket=(wish)=>`<button class="pocket add" data-add="${wish?1:0}"><b>+</b>${wish?'Wens':'Kaart'}</button>`;
 function filtered(list){const q=S.q.trim().toLowerCase();return list.filter(c=>(!q||[c.name,c.set,c.num,c.rarity,c.note].join(' ').toLowerCase().includes(q))
@@ -575,7 +576,7 @@ function renderMain(){
     const wish=S.view==='wish';
     const list=filtered(S.cards.filter(c=>(wish?c.wish:!c.wish)&&c.binder===S.binder)).sort(sorter);
     const tot=list.reduce((a,c)=>a+(c.value||0),0);
-    const head=filtering()?`<p class="msg">${list.length} kaart${list.length===1?'':'en'}${S.q.trim()?` gevonden voor “${esc(S.q.trim())}”`:''}${wish?' op de wensenlijst':' in deze binder'} · samen ${esc(eur(tot))}.</p>`:(list.length?'':`<p class="msg">De wensenlijst is leeg. Voeg kaarten toe die jullie nog zoeken.</p>`);
+    const head=filtering()?`<p class="msg">${list.length} kaart${list.length===1?'':'en'}${S.q.trim()?` gevonden voor “${esc(S.q.trim())}”`:''}${wish?' op de wensenlijst':' in deze binder'} · samen ${esc(eur(tot))}.</p>`:(list.length?`<p class="msg">${list.length} wens${list.length===1?'':'en'} · richtprijs samen <b>${esc(eur(tot))}</b>${list.some(c=>!(c.value>0))?' · tik op de blauwe ✓ om ontbrekende richtprijzen te laten opzoeken':''}.</p>`:`<p class="msg">De wensenlijst is leeg. Voeg kaarten toe die jullie nog zoeken.</p>`);
     m.innerHTML=`<div class="grid">${head}${list.map(pocket).join('')}${wish&&!filtering()?addPocket(true):''}</div>`;
     return;
   }
@@ -626,7 +627,7 @@ function openCard(id,wish){
   S.edit=c?c.id:null;S.backBlob=null;S.blob=null;S.src=null;S.pick=null;S.delArm=false;
   $('#cTitle').textContent=c?c.name:(wish?'Wens toevoegen':'Kaart toevoegen');
   $('#fName').value=c?.name||'';$('#fSet').value=c?.set||'';$('#fNum').value=c?.num||'';$('#fRar').value=c?.rarity||'';
-  $('#fCond').value=c?.cond||'Near Mint';$('#fVal').value=c?.value?String(c.value).replace('.',','):'';
+  $('#fValLbl').firstChild.textContent=(c?c.wish:S.view==='wish')?'Richtprijs (€)':'Waarde (€)';$('#fCond').value=c?.cond||'Near Mint';$('#fVal').value=c?.value?String(c.value).replace('.',','):'';
   $('#fNote').value=c?.note||'';$('#fWish').checked=c?!!c.wish:!!wish;
   fillSelects(c);fillLists(themeOf(c?.binder||S.binder));setPrev(c?photoUrl(c):'');setLinks();srcState(c);
   {const d=c?delta(c):null,pi=$('#pinfo');
@@ -696,7 +697,7 @@ async function saveCard(e){
     upsertLocal(c);
     if(photo&&!photo.startsWith('seed:')&&S.blob){S.urls[photo]=URL.createObjectURL(S.blob)}
     closeCard();render();toast(old?'Kaart bijgewerkt.':'Kaart toegevoegd.');
-    if(newBack&&!wish&&!verified(c))recheck(c);
+    if((newBack||(wish&&!old&&!(c.value>0)))&&!verified(c))recheck(c);
   }catch(err){toast('Opslaan lukte niet: '+errMsg(err))}
   finally{btn.disabled=false;btn.textContent='Opslaan'}
 }
@@ -1024,7 +1025,7 @@ $('#backBtn').addEventListener('click',()=>$('#backFile').click());
 $('#backFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{S.backBlob=await shrink(f,1400);backState(S.cards.find(x=>x.id===S.edit))}catch(err){toast('Deze foto kan niet gelezen worden.')}});
 async function recheck(c){
-  toast(`Claude controleert ${c.name} opnieuw met de achterkant…`);
+  toast(c.wish&&!c.photoBack?`Claude zoekt de richtprijs van ${c.name} op…`:`Claude controleert ${c.name} opnieuw met de achterkant…`);
   try{const {data,error}=await sb.functions.invoke('verify',{body:{id:c.id}});if(error)throw error;if(data?.error)throw new Error(data.error);
     await loadAll().catch(()=>{});
     toast(data?.sure?`${c.name}: nagekeken ✓`:`${c.name}: nog niet zeker — zie de notitie bij de kaart.`)}
@@ -1033,7 +1034,7 @@ async function recheck(c){
 let checking=false;
 async function runCheck(){
   if(checking){toast('De controle loopt al.');return}
-  const todo=S.cards.filter(c=>!c.wish&&!verified(c));
+  const todo=S.cards.filter(c=>!verified(c));
   if(!todo.length){toast('Alle kaarten hebben al een blauw vinkje.');return}
   if(!confirm(`Claude controleert ${todo.length} kaart${todo.length>1?'en':''} zonder vinkje: klopt de scan en klopt de prijs? Dit gebruikt je Anthropic-tegoed en duurt ongeveer een halve minuut per kaart.`))return;
   checking=true;const b=$('#checkBtn');b.classList.add('busy');
